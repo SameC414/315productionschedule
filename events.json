@@ -1,0 +1,247 @@
+{
+  "updatedAt": "2026-12-04T15:00:00Z",
+  "lastCheckAt": "2026-12-04T15:00:00Z",
+  "lastAddedCount": 0,
+  "events": [
+    {
+      "id": "official_202611_1",
+      "title": "劇場版 SideM F＠NTASTIC BATTLE FES ～Who goes first～ 公開",
+      "category": "event",
+      "startDate": "2026-11-20",
+      "endDate": "2026-12-10",
+      "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202611_ticket_ss_pre2",
+      "title": "【チケット申込期限】SideM×シャニマス SPARKLE SHOWDOWN プレミアム2次先行（〜11/29 23:59）",
+      "category": "event",
+      "startDate": "2026-11-12",
+      "endDate": "2026-11-29",
+      "url": "https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/ticket/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202611_ticket_fnfes_makuhari_gen",
+      "title": "【チケット申込期限】F＠NFES ～Wanna step in～ 幕張公演 アソビストア一般会員先行（〜12/6 23:59）",
+      "category": "event",
+      "startDate": "2026-11-21",
+      "endDate": "2026-12-06",
+      "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/ticket/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202611_ticket_fnfes_nagano_ippan",
+      "title": "【チケット申込期限】F＠NFES ～Wanna step in～ 長野公演 一般発売・先着（〜12/19 23:59）",
+      "category": "event",
+      "startDate": "2026-11-21",
+      "endDate": "2026-12-19",
+      "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/ticket/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202611_5",
+      "title": "PRODUCER MEETING ～AJewelholIc!!! 事前物販 受注期間",
+      "category": "merch",
+      "startDate": "2026-11-25",
+      "endDate": "2026-12-06",
+      "url": "https://idolmaster-official.jp/live_event/sidem_pm2027/goods/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202611_6",
+      "title": "2DMV公開記念グッズ第4弾 アニメイト受注販売期間",
+      "category": "merch",
+      "startDate": "2026-11-26",
+      "endDate": "2026-12-13",
+      "url": "https://idolmaster-official.jp/news/01_20412",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202611_7",
+      "title": "バンプレスト「ほわぬい」全国クレーンゲーム順次登場",
+      "category": "merch",
+      "startDate": "2026-11-28",
+      "endDate": "2026-12-15",
+      "url": "https://idolmaster-official.jp/news/01_20415.html",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_cd1",
+      "title": "CD「Season's Greetings Party！」発売",
+      "category": "release",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "url": "https://idolmaster-official.jp/news/01_20239",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_2",
+      "title": "PRODUCER MEETING ～AJewelholIc!!! 事前物販 締切",
+      "category": "merch",
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "url": "https://shop.asobistore.jp/feature/sidempm2027",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_ticket_pm_result",
+      "title": "【チケット当落・入金】PRODUCER MEETING ～AJewelholIc!!!～ プレミアム先行結果発表",
+      "category": "event",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-13",
+      "url": "https://idolmaster-official.jp/live_event/sidem_pm2027/ticket/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_ticket_ss_pay",
+      "title": "【チケット入金期限】SideM×シャニマス SPARKLE SHOWDOWN プレミアム2次先行（〜12/16 23:59）",
+      "category": "event",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-16",
+      "url": "https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/ticket/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_3",
+      "title": "2DMV公開記念グッズ第4弾 受注予約 締切",
+      "category": "merch",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "url": "https://idolmaster-official.jp/news/01_20412",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_ticket_fnfes_makuhari_pay",
+      "title": "【チケット入金期限】F＠NFES ～Wanna step in～ 幕張公演 一般会員先行（〜12/21 23:59）",
+      "category": "event",
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-21",
+      "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/ticket/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_4",
+      "title": "CD「MONTHLY THEME SONG 14 Beit」発売",
+      "category": "release",
+      "startDate": "2026-12-23",
+      "endDate": "2026-12-23",
+      "url": "https://idolmaster-official.jp/news/01_20343",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_fnfes_nagano",
+      "title": "F＠NTASTIC BATTLE FES ～Wanna step in～ 長野公演・物販",
+      "category": "event",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-27",
+      "url": "https://idolmaster-official.jp/news/01_20346.html",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202612_archive",
+      "title": "F＠NFES ～Wanna step in～ 長野公演 アーカイブ配信",
+      "category": "media",
+      "startDate": "2026-12-28",
+      "endDate": "2027-01-25",
+      "url": "https://idolmaster-official.jp/news/01_20438",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202701_pop",
+      "title": "歌舞伎×彩 POP UP SHOP「紫彩三本桜」SHIBUYA TSUTAYA",
+      "category": "merch",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-31",
+      "url": "https://idolmaster-official.jp/news/01_20239",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202701_fnfes_makuhari",
+      "title": "F＠NTASTIC BATTLE FES ～Wanna step in～ 幕張公演・物販",
+      "category": "event",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-24",
+      "url": "https://idolmaster-official.jp/news/01_20438",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202701_cd15",
+      "title": "CD「MONTHLY THEME SONG 15 彩」発売",
+      "category": "release",
+      "startDate": "2027-01-27",
+      "endDate": "2027-01-27",
+      "url": "https://idolmaster-official.jp/news/01_20239",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202702_cd_taste",
+      "title": "CD「～What's it taste like?～ Sweet / Spicy / Bitter」発売",
+      "category": "release",
+      "startDate": "2027-02-24",
+      "endDate": "2027-02-24",
+      "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-35333.html",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202702_pop_kyoto",
+      "title": "歌舞伎×彩 POP UP SHOP「紫彩三本桜」京都 IP書店",
+      "category": "merch",
+      "startDate": "2027-02-25",
+      "endDate": "2027-03-14",
+      "url": "https://idolmaster-official.jp/news/01_20239",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202703_pm",
+      "title": "PRODUCER MEETING ～AJewelholIc!!!～ 開催・物販",
+      "category": "event",
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-14",
+      "url": "https://idolmaster-official.jp/live_event/sidem_pm2027/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202706_sparkle_showdown",
+      "title": "THE IDOLM@STER SideM × SHINY COLORS SPARKLE SHOWDOWN（横浜アリーナ）",
+      "category": "event",
+      "startDate": "2027-06-05",
+      "endDate": "2027-06-06",
+      "url": "https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    },
+    {
+      "id": "official_202707_11th_bd",
+      "title": "Blu-ray「THE IDOLM@STER SideM 11th STAGE ～EVER EVER＠FTER」発売",
+      "category": "release",
+      "startDate": "2027-07-14",
+      "endDate": "2027-07-14",
+      "url": "https://idolmaster-official.jp/news/01_20239",
+      "addedAt": "2026-12-04",
+      "source": "baseline"
+    }
+  ]
+}

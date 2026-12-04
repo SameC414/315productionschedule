@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>【非公式】315 PRODUCTION SCHEDULE</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        side: {
+                            primary: '#00A98F',      // SideMイメージのサイバーグリーン
+                            dark: '#007B68',         // ディープグリーン
+                            light: '#E6F7F4',        // ペールグリーン背景
+                            accent: '#F5A623',       // 315ゴールド/アンバー
+                            physical: '#E91E63',     // フィジカル系ピンク
+                            intelli: '#0288D1',      // インテリ系ブルー
+                            mental: '#FBC02D',       // メンタル系イエロー
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #F4F9F8;
+            color: #1e293b;
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+        .header-stripe {
+            background: linear-gradient(135deg, #00A98F 0%, #00897B 65%, #00695C 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .calendar-day {
+            min-height: 74px;
+            transition: background-color 0.12s ease;
+        }
+        @media (min-width: 640px) {
+            .calendar-day {
+                min-height: 100px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F4F9F8] text-slate-800 antialiased min-h-screen flex flex-col pb-24 sm:pb-8">
+
+    <!-- トップアクセントライン（3属性カラー＋ブランドカラー） -->
+    <div class="h-1.5 w-full flex shrink-0">
+        <div class="w-1/3 bg-[#E91E63]"></div>
+        <div class="w-1/3 bg-[#0288D1]"></div>
+        <div class="w-1/3 bg-[#FBC02D]"></div>
+    </div>
+
+    <!-- ヘッダー（スマホ縦型コンパクト設計） -->
+    <header class="header-stripe text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <!-- ブランドロゴエリア -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-white text-[#00A98F] flex items-center justify-center font-black text-base shadow-sm shrink-0 tracking-tighter">
+                    315
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[9px] font-bold tracking-wider uppercase bg-white/20 px-1.5 py-0.5 rounded text-white">UNOFFICIAL</span>
+                        <span id="syncBadge" class="inline-flex items-center gap-1 text-[9px] font-bold bg-black/25 px-1.5 py-0.5 rounded text-emerald-100">
+                            <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                            <span id="syncText">接続中</span>
+                        </span>
+                    </div>
+                    <h1 class="text-sm sm:text-base font-black tracking-tight leading-tight truncate mt-0.5">
+                        【非公式】315 PRODUCTION SCHEDULE
+                    </h1>
+                </div>
+            </div>
+
+            <!-- 管理者モード切替 ＆ 共有情報ボタン -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openShareInfoModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition active:scale-95" title="共有ステータス" aria-label="共有ステータス">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </button>
+                <button id="adminToggleBtn" onclick="toggleAdminMode()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all border border-white/30 bg-black/20 hover:bg-black/30 text-white active:scale-95">
+                    <svg id="adminLockIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span id="adminStatusText">編集: OFF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 管理者モード通知バー -->
+        <div id="adminBanner" class="hidden bg-[#F5A623] text-slate-900 text-[11px] font-bold py-1 px-3 text-center shadow-inner">
+            ★ 管理者モード有効：予定の追加・編集・削除ができます（クラウド未接続時はローカル表示のみ反映）
+        </div>
+    </header>
+
+    <!-- メインコンテンツ（スマホ縦型1カラム最適化） -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-3 pt-3 pb-8 space-y-4">
+
+        <!-- 最新取込サマリー＆最下部ログへのジャンプバー（見落とし防止） -->
+        <div id="recentImportSummaryBar" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-[#00A98F]/30 shadow-2xs text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="shrink-0 inline-flex items-center px-1.5 py-0.5 rounded bg-[#E6F7F4] text-[#007B68] text-[10px] font-black">NEW LOG</span>
+                <span id="recentImportSummaryText" class="text-slate-700 font-bold truncate">最新取込を確認中...</span>
+            </div>
+            <a href="#recentlyAddedSection" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#00A98F] text-white text-[11px] font-bold hover:bg-[#007B68] transition active:scale-95">
+                <span>追加ログへ</span>
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+        </div>
+
+        <!-- 終了間近アラート欄（当日時点で終了日が7日以内の予定・未開始含む） -->
+        <section id="deadlineAlertSection" class="bg-rose-50/90 rounded-2xl shadow-sm border border-rose-200 overflow-hidden hidden">
+            <div class="bg-gradient-to-r from-rose-500 to-amber-500 px-3.5 py-2 text-white flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                    <h2 class="font-black text-xs sm:text-sm tracking-wide">終了まで7日以内の予定アラート</h2>
+                </div>
+                <span id="alertTodayLabel" class="text-[10px] font-bold bg-black/20 px-2 py-0.5 rounded-full">確認中</span>
+            </div>
+            <div id="deadlineAlertList" class="p-3 space-y-2">
+                <!-- JSで動的生成 -->
+            </div>
+        </section>
+
+        <!-- キーワード検索 ＋ カテゴリーフィルターバー -->
+        <div class="space-y-2">
+            <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="searchInput" oninput="setSearchQuery(this.value)" placeholder="イベント名・ユニット名・グッズ名で検索..." class="w-full pl-9 pr-9 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#00A98F] shadow-2xs">
+                <button type="button" id="clearSearchBtn" onclick="setSearchQuery('')" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100" aria-label="検索をクリア">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="filterBar">
+                <button onclick="setFilter('all')" data-filter="all" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#00A98F] text-white shadow-sm transition">
+                    すべて表示
+                </button>
+                <button onclick="setFilter('merch')" data-filter="merch" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-amber-50 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>物販・受注
+                </button>
+                <button onclick="setFilter('event')" data-filter="event" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>ライブ・イベ
+                </button>
+                <button onclick="setFilter('release')" data-filter="release" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-500"></span>CD・BD発売
+                </button>
+                <button onclick="setFilter('media')" data-filter="media" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-pink-50 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-pink-500"></span>配信・ラジオ
+                </button>
+            </div>
+        </div>
+
+        <!-- カレンダーカード -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <!-- 月切り替えナビゲーション -->
+            <div class="px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                <div class="flex items-center gap-1">
+                    <button onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-white active:bg-slate-200 text-slate-700 transition border border-transparent hover:border-slate-200" aria-label="前月">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <h2 id="currentMonthLabel" class="text-base sm:text-lg font-black text-slate-800 tracking-tight min-w-[112px] text-center">
+                        2026年 12月
+                    </h2>
+                    <button onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-white active:bg-slate-200 text-slate-700 transition border border-transparent hover:border-slate-200" aria-label="翌月">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+
+                <button onclick="goToToday()" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-white border border-slate-200 text-[#007B68] hover:bg-[#E6F7F4] active:scale-95 transition shadow-2xs">
+                    今日へ戻る
+                </button>
+            </div>
+
+            <!-- 曜日ヘッダー -->
+            <div class="grid grid-cols-7 border-b border-slate-100 bg-slate-50/40 text-center text-[11px] font-bold py-1.5">
+                <div class="text-rose-500">日</div>
+                <div class="text-slate-600">月</div>
+                <div class="text-slate-600">火</div>
+                <div class="text-slate-600">水</div>
+                <div class="text-slate-600">木</div>
+                <div class="text-slate-600">金</div>
+                <div class="text-sky-600">土</div>
+            </div>
+
+            <!-- カレンダーグリッド本体 -->
+            <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-100 bg-white">
+                <!-- JSで動的生成 -->
+            </div>
+        </section>
+
+        <!-- 選択中の日付のスケジュール詳細カード（スマホ縦型で見やすく確認） -->
+        <section class="bg-white rounded-2xl shadow-sm border-2 border-[#00A98F]/30 overflow-hidden">
+            <div class="bg-[#E6F7F4] px-4 py-2.5 border-b border-[#00A98F]/15 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-5 rounded-full bg-[#00A98F]"></span>
+                    <h3 id="selectedDateHeader" class="font-black text-slate-800 text-sm">
+                        2026年12月1日 (火) の予定
+                    </h3>
+                </div>
+                <button id="addForSelectedDayBtn" onclick="openCreateModalForSelectedDate()" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-[#00A98F] text-white text-xs font-bold shadow-xs active:scale-95 transition">
+                    ＋この日に追加
+                </button>
+            </div>
+            <div id="selectedDayEventsContainer" class="p-3.5 space-y-2.5">
+                <!-- 選択日の予定カード -->
+            </div>
+        </section>
+
+        <!-- 物販・グッズ受注期間 ピックアップ -->
+        <section class="bg-white rounded-2xl shadow-sm border border-amber-200/90 overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <h3 class="font-bold text-sm tracking-wide">物販・グッズ受注期間一覧</h3>
+                </div>
+                <span class="text-[10px] font-bold bg-white/25 px-2 py-0.5 rounded-full">締切注意</span>
+            </div>
+            <div id="merchListContainer" class="p-3.5 space-y-2.5">
+                <!-- JSで物販予定を抽出表示 -->
+            </div>
+        </section>
+
+        <!-- 当月の全予定リスト -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-[#00A98F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+                    <h3 class="font-bold text-sm text-slate-800">今月のスケジュール一覧</h3>
+                </div>
+                <span id="monthEventCount" class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">0件</span>
+            </div>
+            <div id="monthlyScheduleList" class="p-3.5 space-y-2.5">
+                <!-- JSで当月の全予定を表示 -->
+            </div>
+        </section>
+
+        <!-- 最新追加イベントログ（月をまたいだ新着取り込み履歴） -->
+        <section id="recentlyAddedSection" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden scroll-mt-24">
+            <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between bg-slate-800 text-white">
+                <div class="flex items-center gap-2 min-w-0">
+                    <svg class="w-4 h-4 text-[#00A98F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-sm tracking-wide truncate">最新追加イベントログ</h3>
+                        <p class="text-[10px] text-slate-300">表示中の月に関係なく、新たに取り込んだ予定を新しい順に表示します</p>
+                    </div>
+                </div>
+                <span id="recentLogCount" class="shrink-0 text-[11px] font-bold bg-white/15 text-emerald-200 px-2.5 py-0.5 rounded-full">0件</span>
+            </div>
+            <div id="recentlyAddedLogContainer" class="p-3.5 space-y-3">
+                <!-- JSで取り込み日ごとのログを動的生成 -->
+            </div>
+            <div id="recentLogFooterBar" class="hidden px-3.5 pb-3.5">
+                <button type="button" id="toggleRecentLogBtn" onclick="toggleRecentLogExpand()" class="w-full py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition active:scale-[0.99]">
+                    すべて表示する
+                </button>
+            </div>
+        </section>
+
+        <!-- フッター -->
+        <footer class="text-center text-[11px] text-slate-400 pt-2 pb-4 px-2 leading-relaxed">
+            <p class="font-bold text-slate-500">315 PRODUCTION UNOFFICIAL SCHEDULE</p>
+            <p class="mt-0.5">※ファン有志向けの非公式スケジュール管理ツールです。公式の発表や物販サイトの情報も必ず併せてご確認ください。</p>
+        </footer>
+    </main>
+
+    <!-- スマホ右下フローティング追加ボタン（管理者モード時のみ表示） -->
+    <button id="fabAddBtn" onclick="openCreateModalForSelectedDate()" class="hidden fixed bottom-5 right-4 z-30 items-center gap-2 px-4 py-3.5 rounded-full bg-[#00A98F] hover:bg-[#007B68] text-white font-black text-sm shadow-lg shadow-[#00A98F]/35 active:scale-95 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        <span>予定を追加</span>
+    </button>
+
+    <!-- ========================================== -->
+    <!-- 共有ステータス確認モーダル -->
+    <!-- ========================================== -->
+    <div id="shareModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="px-5 py-3.5 bg-[#00A98F] text-white flex items-center justify-between">
+                <h4 class="font-bold text-sm">リアルタイム共有ステータス</h4>
+                <button onclick="closeModal('shareModal')" class="p-1.5 rounded-lg hover:bg-white/20">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-sm">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500">同期状態</span>
+                        <span id="modalSyncStatus" class="text-xs font-bold text-emerald-600">接続済み（リアルタイム同期中）</span>
+                    </div>
+                    <div class="pt-1 border-t border-slate-200/70">
+                        <span class="text-[11px] font-bold text-slate-500 block">接続先 / ユーザーID:</span>
+                        <code id="displayUserId" class="text-[11px] font-mono text-slate-700 break-all select-all">取得中...</code>
+                    </div>
+                </div>
+                <p id="modalSyncDescription" class="text-xs text-slate-600 leading-relaxed">
+                    GitHub Actions で毎日 3:00 (JST) に自動更新される <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">events.json</code> を読み込んで表示します。JSON 取得先が未設定・未接続時はページ内の埋め込みデータを表示します。
+                </p>
+                <div class="p-3 rounded-xl bg-[#E6F7F4]/70 border border-[#00A98F]/25 space-y-2">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-bold text-[#007B68]">毎日自動チェック（JST 3:00基準）</span>
+                        <span id="lastAutoCheckLabel" class="text-slate-600 font-medium">確認中...</span>
+                    </div>
+                    <button onclick="runDailyFeedCheck(true)" class="w-full py-2.5 rounded-xl bg-[#00A98F] text-white text-xs font-bold hover:bg-[#007B68] shadow-xs transition active:scale-[0.99]">
+                        今すぐ最新の予定データ(JSON)を再読み込み
+                    </button>
+                </div>
+                <div class="flex justify-end">
+                    <button onclick="closeModal('shareModal')" class="w-full py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold">
+                        閉じる
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 予定詳細モーダル -->
+    <!-- ========================================== -->
+    <div id="detailModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div id="detailModalHeader" class="px-5 py-4 text-white flex items-center justify-between bg-[#00A98F]">
+                <span id="detailCategoryBadge" class="text-xs font-bold bg-white/25 px-2.5 py-0.5 rounded-full">カテゴリー</span>
+                <button onclick="closeModal('detailModal')" class="p-1.5 rounded-lg hover:bg-white/20">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <h4 id="detailTitle" class="text-base font-black text-slate-800 leading-snug">タイトル</h4>
+                    <p id="detailPeriod" class="text-xs font-bold text-[#007B68] mt-1.5">2026/11/01 〜 2026/11/10</p>
+                    <p id="detailAddedMeta" class="text-[11px] font-medium text-slate-500 mt-1 hidden"></p>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3.5 text-sm text-slate-700 whitespace-pre-wrap border border-slate-100 leading-relaxed" id="detailDescription">
+                    詳細テキスト
+                </div>
+                <div class="space-y-2">
+                    <div id="detailLinkWrapper" class="hidden space-y-1">
+                        <a id="detailLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#00A98F] text-white font-black text-xs shadow-sm hover:bg-[#007B68] active:scale-[0.99] transition">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                            <span>公式情報ソースを見る</span>
+                        </a>
+                        <p id="detailLinkDomain" class="text-[10px] text-slate-400 text-center truncate px-2"></p>
+                    </div>
+                    <button type="button" id="detailJumpMonthBtn" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0 text-[#00A98F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                        <span>カレンダーでこの月を開く</span>
+                    </button>
+                    <button type="button" id="detailGoogleCalBtn" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-white border-2 border-sky-500 text-sky-700 font-black text-xs shadow-2xs hover:bg-sky-50 active:scale-[0.99] transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>
+                        <span>Googleカレンダーの予定に追加</span>
+                    </button>
+                    <div id="googleCalFallbackBox" class="hidden p-2.5 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+                        <p class="text-[11px] text-sky-900 font-bold leading-snug">
+                            ※プレビュー画面の制限で別タブが開けない場合は、下の「登録URLをコピー」または「.icsファイル保存」をご利用ください。
+                        </p>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" id="copyGoogleCalUrlBtn" class="py-2 px-2 rounded-lg bg-sky-600 text-white text-[11px] font-bold hover:bg-sky-700 active:scale-95 transition">
+                                登録URLをコピー
+                            </button>
+                            <button type="button" id="downloadIcsBtn" class="py-2 px-2 rounded-lg bg-white border border-sky-300 text-sky-700 text-[11px] font-bold hover:bg-sky-100 active:scale-95 transition">
+                                カレンダー(.ics)保存
+                            </button>
+                        </div>
+                        <input type="text" id="googleCalRawUrlInput" readonly class="w-full text-[10px] font-mono bg-white border border-sky-200 rounded px-2 py-1 text-slate-600 select-all">
+                    </div>
+                </div>
+                <div id="detailAdminActions" class="hidden pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <button id="deleteEventBtn" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
+                        削除する
+                    </button>
+                    <button id="editEventBtn" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-800 hover:bg-slate-700 transition">
+                        内容を編集
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 管理者用：予定追加・編集モーダル -->
+    <!-- ========================================== -->
+    <div id="formModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="px-5 py-3.5 bg-slate-800 text-white flex items-center justify-between shrink-0">
+                <h4 id="formModalTitle" class="font-bold text-sm">新しい予定を追加</h4>
+                <button onclick="closeModal('formModal')" class="p-1.5 rounded-lg hover:bg-white/20">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <form id="eventForm" onsubmit="saveEvent(event)" class="p-5 space-y-3.5 overflow-y-auto">
+                <input type="hidden" id="eventIdInput">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">予定のタイトル <span class="text-rose-500">*</span></label>
+                    <input type="text" id="eventTitleInput" required placeholder="例：10th LIVE 事前物販 受注期間" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#00A98F]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">カテゴリー <span class="text-rose-500">*</span></label>
+                    <select id="eventCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#00A98F] bg-white">
+                        <option value="merch">物販・グッズ受注期間（帯表示）</option>
+                        <option value="event">ライブ・イベント</option>
+                        <option value="release">CD・Blu-ray発売</option>
+                        <option value="media">配信・ラジオ・生放送</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">開始日 <span class="text-rose-500">*</span></label>
+                        <input type="date" id="eventStartInput" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#00A98F]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">終了日 <span class="text-rose-500">*</span></label>
+                        <input type="date" id="eventEndInput" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#00A98F]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">詳細・メモ（時間や注意事項など）</label>
+                    <textarea id="eventDescInput" rows="3" placeholder="例：アソビストアにて受注受付。特典ブロマイド付き。" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#00A98F]"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">関連URL（任意）</label>
+                    <input type="url" id="eventUrlInput" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#00A98F]">
+                </div>
+
+                <div class="pt-2 flex items-center gap-2">
+                    <button type="button" onclick="closeModal('formModal')" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                        キャンセル
+                    </button>
+                    <button type="submit" id="submitEventBtn" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-[#00A98F] hover:bg-[#007B68] shadow-md transition">
+                        保存して全員に共有
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 削除確認カスタムモーダル -->
+    <div id="confirmDeleteModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4">
+            <h4 class="font-black text-base text-slate-800">予定を削除しますか？</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">この操作は取り消せず、共有中の全ユーザーのカレンダーからも削除されます。</p>
+            <div class="flex items-center gap-2 pt-1">
+                <button onclick="closeModal('confirmDeleteModal')" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100">
+                    やめる
+                </button>
+                <button id="confirmDeleteExecBtn" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700">
+                    削除する
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white px-4 py-2.5 rounded-full text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap">
+        通知メッセージ
+    </div>
+
+    <!-- Firebase SDK & アプリケーションロジック -->
+    <script type="module">
+        // Firestore操作関数（__firebase_config がある環境でのみ動的ロード）
+        let collection, doc, getDoc, setDoc, deleteDoc, onSnapshot;
+
+        // カテゴリー設定
+        const CATEGORY_META = {
+            merch: {
+                label: '物販・受注',
+                shortLabel: '物販',
+                badgeBg: 'bg-amber-100 text-amber-800 border-amber-300',
+                barBg: 'bg-amber-400 text-slate-950',
+                headerBg: 'bg-gradient-to-r from-amber-500 to-orange-500'
+            },
+            event: {
+                label: 'ライブ・イベント',
+                shortLabel: 'イベ',
+                badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                barBg: 'bg-[#00A98F] text-white',
+                headerBg: 'bg-gradient-to-r from-[#00A98F] to-[#007B68]'
+            },
+            release: {
+                label: 'CD・BD発売',
+                shortLabel: '発売',
+                badgeBg: 'bg-sky-100 text-sky-800 border-sky-300',
+                barBg: 'bg-sky-500 text-white',
+                headerBg: 'bg-gradient-to-r from-sky-600 to-blue-700'
+            },
+            media: {
+                label: '配信・ラジオ',
+                shortLabel: '配信',
+                badgeBg: 'bg-pink-100 text-pink-800 border-pink-300',
+                barBg: 'bg-pink-500 text-white',
+                headerBg: 'bg-gradient-to-r from-pink-500 to-rose-600'
+            }
+        };
+
+        // 日付・イベント名・公式リンクに絞った軽量スケジュールデータ（2026年11月〜2027年7月）
+        // ※ 新規予定をここに追加する場合は addedAt: 'YYYY-MM-DD' を設定すると「最新追加イベントログ」の最上部に NEW 表示されます。
+        const DEFAULT_EVENTS = [
+            {
+                id: 'official_202611_1',
+                title: '劇場版 SideM F＠NTASTIC BATTLE FES ～Who goes first～ 公開',
+                category: 'event',
+                startDate: '2026-11-20',
+                endDate: '2026-12-10',
+                url: 'https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202611_ticket_ss_pre2',
+                title: '【チケット申込期限】SideM×シャニマス SPARKLE SHOWDOWN プレミアム2次先行（〜11/29 23:59）',
+                category: 'event',
+                startDate: '2026-11-12',
+                endDate: '2026-11-29',
+                url: 'https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/ticket/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202611_ticket_fnfes_makuhari_gen',
+                title: '【チケット申込期限】F＠NFES ～Wanna step in～ 幕張公演 アソビストア一般会員先行（〜12/6 23:59）',
+                category: 'event',
+                startDate: '2026-11-21',
+                endDate: '2026-12-06',
+                url: 'https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/ticket/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202611_ticket_fnfes_nagano_ippan',
+                title: '【チケット申込期限】F＠NFES ～Wanna step in～ 長野公演 一般発売・先着（〜12/19 23:59）',
+                category: 'event',
+                startDate: '2026-11-21',
+                endDate: '2026-12-19',
+                url: 'https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/ticket/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202611_5',
+                title: 'PRODUCER MEETING ～AJewelholIc!!! 事前物販 受注期間',
+                category: 'merch',
+                startDate: '2026-11-25',
+                endDate: '2026-12-06',
+                url: 'https://idolmaster-official.jp/live_event/sidem_pm2027/goods/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202611_6',
+                title: '2DMV公開記念グッズ第4弾 アニメイト受注販売期間',
+                category: 'merch',
+                startDate: '2026-11-26',
+                endDate: '2026-12-13',
+                url: 'https://idolmaster-official.jp/news/01_20412',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202611_7',
+                title: 'バンプレスト「ほわぬい」全国クレーンゲーム順次登場',
+                category: 'merch',
+                startDate: '2026-11-28',
+                endDate: '2026-12-15',
+                url: 'https://idolmaster-official.jp/news/01_20415.html',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_cd1',
+                title: 'CD「Season\'s Greetings Party！」発売',
+                category: 'release',
+                startDate: '2026-12-02',
+                endDate: '2026-12-02',
+                url: 'https://idolmaster-official.jp/news/01_20239',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_2',
+                title: 'PRODUCER MEETING ～AJewelholIc!!! 事前物販 締切',
+                category: 'merch',
+                startDate: '2026-12-06',
+                endDate: '2026-12-06',
+                url: 'https://shop.asobistore.jp/feature/sidempm2027',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_ticket_pm_result',
+                title: '【チケット当落・入金】PRODUCER MEETING ～AJewelholIc!!!～ プレミアム先行結果発表',
+                category: 'event',
+                startDate: '2026-12-09',
+                endDate: '2026-12-13',
+                url: 'https://idolmaster-official.jp/live_event/sidem_pm2027/ticket/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_ticket_ss_pay',
+                title: '【チケット入金期限】SideM×シャニマス SPARKLE SHOWDOWN プレミアム2次先行（〜12/16 23:59）',
+                category: 'event',
+                startDate: '2026-12-12',
+                endDate: '2026-12-16',
+                url: 'https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/ticket/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_3',
+                title: '2DMV公開記念グッズ第4弾 受注予約 締切',
+                category: 'merch',
+                startDate: '2026-12-13',
+                endDate: '2026-12-13',
+                url: 'https://idolmaster-official.jp/news/01_20412',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_ticket_fnfes_makuhari_pay',
+                title: '【チケット入金期限】F＠NFES ～Wanna step in～ 幕張公演 一般会員先行（〜12/21 23:59）',
+                category: 'event',
+                startDate: '2026-12-17',
+                endDate: '2026-12-21',
+                url: 'https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/ticket/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_4',
+                title: 'CD「MONTHLY THEME SONG 14 Beit」発売',
+                category: 'release',
+                startDate: '2026-12-23',
+                endDate: '2026-12-23',
+                url: 'https://idolmaster-official.jp/news/01_20343',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_fnfes_nagano',
+                title: 'F＠NTASTIC BATTLE FES ～Wanna step in～ 長野公演・物販',
+                category: 'event',
+                startDate: '2026-12-26',
+                endDate: '2026-12-27',
+                url: 'https://idolmaster-official.jp/news/01_20346.html',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202612_archive',
+                title: 'F＠NFES ～Wanna step in～ 長野公演 アーカイブ配信',
+                category: 'media',
+                startDate: '2026-12-28',
+                endDate: '2027-01-25',
+                url: 'https://idolmaster-official.jp/news/01_20438',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202701_pop',
+                title: '歌舞伎×彩 POP UP SHOP「紫彩三本桜」SHIBUYA TSUTAYA',
+                category: 'merch',
+                startDate: '2027-01-08',
+                endDate: '2027-01-31',
+                url: 'https://idolmaster-official.jp/news/01_20239',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202701_fnfes_makuhari',
+                title: 'F＠NTASTIC BATTLE FES ～Wanna step in～ 幕張公演・物販',
+                category: 'event',
+                startDate: '2027-01-23',
+                endDate: '2027-01-24',
+                url: 'https://idolmaster-official.jp/news/01_20438',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202701_cd15',
+                title: 'CD「MONTHLY THEME SONG 15 彩」発売',
+                category: 'release',
+                startDate: '2027-01-27',
+                endDate: '2027-01-27',
+                url: 'https://idolmaster-official.jp/news/01_20239',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202702_cd_taste',
+                title: 'CD「～What\'s it taste like?～ Sweet / Spicy / Bitter」発売',
+                category: 'release',
+                startDate: '2027-02-24',
+                endDate: '2027-02-24',
+                url: 'https://www.lantis.jp/sidem/releaseinfo/release_LACA-35333.html',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202702_pop_kyoto',
+                title: '歌舞伎×彩 POP UP SHOP「紫彩三本桜」京都 IP書店',
+                category: 'merch',
+                startDate: '2027-02-25',
+                endDate: '2027-03-14',
+                url: 'https://idolmaster-official.jp/news/01_20239',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202703_pm',
+                title: 'PRODUCER MEETING ～AJewelholIc!!!～ 開催・物販',
+                category: 'event',
+                startDate: '2027-03-13',
+                endDate: '2027-03-14',
+                url: 'https://idolmaster-official.jp/live_event/sidem_pm2027/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202706_sparkle_showdown',
+                title: 'THE IDOLM@STER SideM × SHINY COLORS SPARKLE SHOWDOWN（横浜アリーナ）',
+                category: 'event',
+                startDate: '2027-06-05',
+                endDate: '2027-06-06',
+                url: 'https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            },
+            {
+                id: 'official_202707_11th_bd',
+                title: 'Blu-ray「THE IDOLM@STER SideM 11th STAGE ～EVER EVER＠FTER」発売',
+                category: 'release',
+                startDate: '2027-07-14',
+                endDate: '2027-07-14',
+                url: 'https://idolmaster-official.jp/news/01_20239',
+                addedAt: '2026-12-04',
+                source: 'baseline'
+            }
+        ];
+
+        // 週次自動更新チェック用の新着データ候補
+        const WEEKLY_VERIFIED_UPDATES = [...DEFAULT_EVENTS];
+
+        // 外部 JSON 配信設定（GitHub Actions + GitHub Pages 連携用）
+        // Google Sites に埋め込む場合は、GitHub Pages で公開した events.json のフル URL に書き換えてください。
+        // 例: 'https://<username>.github.io/<repo>/events.json'
+        const REMOTE_EVENTS_JSON_URL = './events.json';
+
+
+        const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+        const RECENT_LOG_INITIAL_LIMIT = 10;
+
+        // 日本時間（JST）の当日日付（YYYY-MM-DD）を動的に取得
+        function getJstTodayStr() {
+            const jstNow = new Date(Date.now() + JST_OFFSET_MS);
+            const y = jstNow.getUTCFullYear();
+            const m = String(jstNow.getUTCMonth() + 1).padStart(2, '0');
+            const d = String(jstNow.getUTCDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function timestampMsToJstDateStr(ms) {
+            if (!ms || typeof ms !== 'number') return '';
+            const d = new Date(ms + JST_OFFSET_MS);
+            const y = d.getUTCFullYear();
+            const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+            const day = String(d.getUTCDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        // アプリ状態（起動直後に即座に描画できるよう初期データをセット）
+        const initialToday = getJstTodayStr();
+        const [initYear, initMonth] = initialToday.split('-').map(Number);
+        let events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+        let currentYear = initYear;
+        let currentMonth = initMonth - 1; // 0-indexed
+        let selectedDate = initialToday;
+        let isAdminMode = false;
+        let activeFilter = 'all';
+        let searchQuery = '';
+        let isRecentLogExpanded = false;
+
+        // Firestore / JSON同期関連
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloudReady = false;
+        let isJsonReady = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        function resolveRemoteJsonUrl() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const override = params.get('dataUrl');
+                if (override && (/^https:\/\//i.test(override) || override.startsWith('./'))) {
+                    return override;
+                }
+            } catch {
+                // Ignore invalid location search
+            }
+            return REMOTE_EVENTS_JSON_URL;
+        }
+
+        function formatJstTimestampLabel(isoOrMs) {
+            const ms = typeof isoOrMs === 'number' ? isoOrMs : Date.parse(isoOrMs);
+            if (!ms || Number.isNaN(ms)) return '';
+            const d = new Date(ms + JST_OFFSET_MS);
+            const hh = String(d.getUTCHours()).padStart(2, '0');
+            const mm = String(d.getUTCMinutes()).padStart(2, '0');
+            return `前回: ${d.getUTCMonth() + 1}/${d.getUTCDate()} ${hh}:${mm}`;
+        }
+
+        async function loadEventsFromRemoteJson(showFeedback = false) {
+            const baseUrl = resolveRemoteJsonUrl();
+            if (!baseUrl) return false;
+
+            const sep = baseUrl.includes('?') ? '&' : '?';
+            const fetchUrl = `${baseUrl}${sep}t=${Date.now()}`;
+            const res = await fetch(fetchUrl, { cache: 'no-store' });
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+            }
+            const data = await res.json();
+            if (!data || !Array.isArray(data.events)) {
+                throw new Error('Invalid events.json schema');
+            }
+
+            events = data.events;
+            isJsonReady = true;
+            updateSyncStatus('json', baseUrl, data.lastCheckAt || data.updatedAt || '');
+            renderAll();
+
+            if (showFeedback) {
+                showToast(`最新の予定JSONを読み込みました（全${events.length}件）`);
+            }
+            return true;
+        }
+
+        // ==========================================
+        // 1. 認証 ＆ リアルタイム同期 ＆ 毎日JST 3:00基準の自動情報チェック
+        // ==========================================
+
+        function getLatestJst3amTimestamp(nowMs = Date.now()) {
+            const jstNow = new Date(nowMs + JST_OFFSET_MS);
+            const jstYear = jstNow.getUTCFullYear();
+            const jstMonth = jstNow.getUTCMonth();
+            const jstDate = jstNow.getUTCDate();
+            const jstHour = jstNow.getUTCHours();
+
+            let targetUtcMs = Date.UTC(jstYear, jstMonth, jstDate, 3, 0, 0) - JST_OFFSET_MS;
+            if (jstHour < 3) {
+                targetUtcMs -= 24 * 60 * 60 * 1000;
+            }
+            return targetUtcMs;
+        }
+
+        async function initRealtimeSync() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    throw new Error('Firebase config not found');
+                }
+                const [
+                    { initializeApp },
+                    { getAuth, signInAnonymously, signInWithCustomToken },
+                    firestoreMod
+                ] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+                ({ collection, doc, getDoc, setDoc, deleteDoc, onSnapshot } = firestoreMod);
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = firestoreMod.getFirestore(app);
+
+                const authPromise = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
+                    ? signInWithCustomToken(auth, __initial_auth_token)
+                    : signInAnonymously(auth);
+
+                const cred = await authPromise;
+                currentUser = cred.user;
+                if (!currentUser) return;
+
+                isCloudReady = true;
+                updateSyncStatus(true, currentUser.uid);
+
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'sidem_schedules');
+                let isFirstLoad = true;
+
+                onSnapshot(colRef, async (snapshot) => {
+                    const fetched = [];
+                    snapshot.forEach((docSnap) => {
+                        fetched.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+
+                    if (isFirstLoad && fetched.length === 0) {
+                        isFirstLoad = false;
+                        await seedDefaultEvents();
+                        return;
+                    }
+
+                    events = fetched;
+                    renderAll();
+
+                    if (isFirstLoad) {
+                        isFirstLoad = false;
+                        setTimeout(() => { checkDailyAutoUpdate(false, true); }, 800);
+                    }
+                }, (error) => {
+                    console.error('リアルタイム同期エラー:', error);
+                    updateSyncStatus(false, 'ローカル表示');
+                });
+
+            } catch (err) {
+                try {
+                    await loadEventsFromRemoteJson(false);
+                } catch (jsonErr) {
+                    console.warn('ローカルモードで動作します:', err?.message, jsonErr?.message);
+                    updateSyncStatus('local', 'ローカル表示');
+                }
+            }
+        }
+
+        async function seedDefaultEvents() {
+            if (!db || !currentUser) return;
+            const now = Date.now();
+            await Promise.all(DEFAULT_EVENTS.map((ev, idx) => {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'sidem_schedules', ev.id);
+                return setDoc(docRef, {
+                    title: ev.title,
+                    category: ev.category,
+                    startDate: ev.startDate,
+                    endDate: ev.endDate,
+                    url: ev.url || '',
+                    addedAt: ev.addedAt || getJstTodayStr(),
+                    createdAt: ev.createdAt || (now + idx),
+                    source: ev.source || 'baseline'
+                });
+            }));
+        }
+
+        async function checkDailyAutoUpdate(forceManual = false, mergeMissingDefaults = false) {
+            const labelEl = document.getElementById('lastAutoCheckLabel');
+            let lastCheckedAt = 0;
+
+            try {
+                if (isCloudReady && db && currentUser) {
+                    const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'sidem_meta', 'daily_sync');
+                    const metaSnap = await getDoc(metaRef);
+                    if (metaSnap.exists()) {
+                        lastCheckedAt = metaSnap.data().lastCheckedAt || 0;
+                    }
+                }
+            } catch (e) {
+                console.warn('メタデータ取得スキップ:', e);
+            }
+
+            const now = Date.now();
+            const latestJst3am = getLatestJst3amTimestamp(now);
+            const isDue = lastCheckedAt < latestJst3am;
+
+            if (lastCheckedAt > 0 && labelEl) {
+                const d = new Date(lastCheckedAt + JST_OFFSET_MS);
+                const hh = String(d.getUTCHours()).padStart(2, '0');
+                const mm = String(d.getUTCMinutes()).padStart(2, '0');
+                labelEl.textContent = `前回: ${d.getUTCMonth() + 1}/${d.getUTCDate()} ${hh}:${mm}`;
+            } else if (labelEl) {
+                labelEl.textContent = isCloudReady ? '毎日3:00(JST)自動チェック有効' : '埋め込みデータ参照中';
+            }
+
+            if (!forceManual && !isDue && !mergeMissingDefaults) {
+                return;
+            }
+
+            let addedCount = 0;
+            const existingIds = new Set(events.map(e => e.id));
+            const existingTitles = new Set(events.map(e => e.title));
+            const writeTasks = [];
+            const todayStr = getJstTodayStr();
+
+            for (const item of WEEKLY_VERIFIED_UPDATES) {
+                if (!existingIds.has(item.id) && !existingTitles.has(item.title)) {
+                    addedCount++;
+                    const newAddedAt = item.addedAt || todayStr;
+                    const newCreatedAt = item.createdAt || (now + addedCount);
+                    const newSource = item.source || 'auto';
+                    if (isCloudReady && db && currentUser) {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'sidem_schedules', item.id);
+                        writeTasks.push(setDoc(docRef, {
+                            title: item.title,
+                            category: item.category,
+                            startDate: item.startDate,
+                            endDate: item.endDate,
+                            url: item.url || '',
+                            addedAt: newAddedAt,
+                            createdAt: newCreatedAt,
+                            source: newSource
+                        }));
+                    } else {
+                        events.push({
+                            ...item,
+                            addedAt: newAddedAt,
+                            createdAt: newCreatedAt,
+                            source: newSource
+                        });
+                    }
+                }
+            }
+
+            if (writeTasks.length > 0) {
+                await Promise.all(writeTasks);
+            }
+
+            try {
+                if (isCloudReady && db && currentUser) {
+                    const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'sidem_meta', 'daily_sync');
+                    await setDoc(metaRef, {
+                        lastCheckedAt: now,
+                        lastAddedCount: addedCount
+                    });
+                }
+            } catch (e) {
+                console.warn('チェック時刻の保存失敗:', e);
+            }
+
+            if (labelEl) {
+                const d = new Date(now + JST_OFFSET_MS);
+                const hh = String(d.getUTCHours()).padStart(2, '0');
+                const mm = String(d.getUTCMinutes()).padStart(2, '0');
+                labelEl.textContent = `前回: ${d.getUTCMonth() + 1}/${d.getUTCDate()} ${hh}:${mm}`;
+            }
+
+            if (!isCloudReady) {
+                renderAll();
+            }
+
+            if (forceManual) {
+                showToast(addedCount > 0
+                    ? `新着・未登録の公式予定を${addedCount}件追加しました！`
+                    : '最新の状態です（新しい予定はありませんでした）');
+            } else if (addedCount > 0) {
+                showToast(`日次チェック(3:00基準)で新着予定を${addedCount}件補完しました`);
+            }
+        }
+
+        window.runDailyFeedCheck = async function(forceManual) {
+            if (!isCloudReady) {
+                try {
+                    await loadEventsFromRemoteJson(forceManual);
+                    return;
+                } catch (err) {
+                    console.warn('外部JSON再読み込みをスキップし、内蔵データを確認します:', err?.message);
+                }
+            }
+            await checkDailyAutoUpdate(forceManual);
+        };
+
+        function updateSyncStatus(modeOrBool, detailText, lastCheckIso = '') {
+            const dot = document.getElementById('syncDot');
+            const text = document.getElementById('syncText');
+            const modalStatus = document.getElementById('modalSyncStatus');
+            const userIdDisplay = document.getElementById('displayUserId');
+            const labelEl = document.getElementById('lastAutoCheckLabel');
+
+            const mode = modeOrBool === true ? 'cloud' : (modeOrBool === false ? 'local' : modeOrBool);
+
+            if (mode === 'cloud') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse';
+                text.textContent = '共有中';
+                modalStatus.textContent = '接続済み（他ユーザーとリアルタイム同期中）';
+                modalStatus.className = 'text-xs font-bold text-emerald-600';
+                userIdDisplay.textContent = detailText;
+            } else if (mode === 'json') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300';
+                text.textContent = 'JSON同期';
+                modalStatus.textContent = 'GitHub JSON 同期中（毎日自動更新）';
+                modalStatus.className = 'text-xs font-bold text-emerald-600';
+                userIdDisplay.textContent = detailText;
+                if (labelEl) {
+                    const formatted = formatJstTimestampLabel(lastCheckIso);
+                    labelEl.textContent = formatted || '毎日3:00(JST)自動更新';
+                }
+            } else {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300';
+                text.textContent = 'ローカル';
+                modalStatus.textContent = 'ローカル表示モード（埋め込みデータ）';
+                modalStatus.className = 'text-xs font-bold text-amber-600';
+                userIdDisplay.textContent = '未接続（ページ内の予定を表示中）';
+                if (labelEl && labelEl.textContent === '確認中...') {
+                    labelEl.textContent = '埋め込みデータ参照中';
+                }
+            }
+        }
+
+        // ==========================================
+        // 2. 日付ユーティリティ
+        // ==========================================
+        function formatDateStr(year, month, day) {
+            const m = String(month + 1).padStart(2, '0');
+            const d = String(day).padStart(2, '0');
+            return `${year}-${m}-${d}`;
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${Number(parts[1])}/${Number(parts[2])}`;
+        }
+
+        function formatSlashDate(dateStr) {
+            if (!dateStr) return '';
+            return dateStr.replace(/-/g, '/');
+        }
+
+        function formatFullDateWithWeekday(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+            return `${y}年${m}月${d}日 (${weekdays[dateObj.getDay()]})`;
+        }
+
+        function isDateInRange(targetStr, startStr, endStr) {
+            return targetStr >= startStr && targetStr <= endStr;
+        }
+
+        function matchesCategoryAndSearch(ev) {
+            const matchCat = activeFilter === 'all' || ev.category === activeFilter;
+            if (!matchCat) return false;
+            if (!searchQuery) return true;
+            const q = searchQuery.toLowerCase();
+            const haystack = `${ev.title || ''} ${ev.description || ''}`.toLowerCase();
+            return haystack.includes(q);
+        }
+
+        // ==========================================
+        // 3. 画面描画処理（スマホ縦型最適化）
+        // ==========================================
+        function calcDaysDiff(fromStr, toStr) {
+            const [fy, fm, fd] = fromStr.split('-').map(Number);
+            const [ty, tm, td] = toStr.split('-').map(Number);
+            const fromDate = Date.UTC(fy, fm - 1, fd);
+            const toDate = Date.UTC(ty, tm - 1, td);
+            return Math.round((toDate - fromDate) / (24 * 60 * 60 * 1000));
+        }
+
+        function getEventAddedDateStr(ev) {
+            if (ev.addedAt && /^\d{4}-\d{2}-\d{2}$/.test(ev.addedAt)) {
+                return ev.addedAt;
+            }
+            if (typeof ev.createdAt === 'number' && ev.createdAt > 0) {
+                return timestampMsToJstDateStr(ev.createdAt);
+            }
+            return '';
+        }
+
+        function getEventsSortedByAddedDesc() {
+            return events
+                .map((ev, index) => {
+                    const addedDate = getEventAddedDateStr(ev);
+                    const createdTs = typeof ev.createdAt === 'number' ? ev.createdAt : 0;
+                    const dateTs = addedDate ? Date.parse(`${addedDate}T00:00:00Z`) : 0;
+                    return { ev, index, addedDate, createdTs, dateTs };
+                })
+                .sort((a, b) => {
+                    if (a.dateTs !== b.dateTs) return b.dateTs - a.dateTs;
+                    if (a.createdTs !== b.createdTs) return b.createdTs - a.createdTs;
+                    return b.index - a.index;
+                });
+        }
+
+        function getSourceMeta(ev, addedDate, todayStr) {
+            const daysSinceAdded = addedDate ? calcDaysDiff(addedDate, todayStr) : 999;
+            const isRecentNew = addedDate && daysSinceAdded >= 0 && daysSinceAdded <= 7 && ev.source !== 'baseline';
+            let sourceLabel = '登録';
+            let sourceClass = 'bg-slate-100 text-slate-600 border-slate-200';
+
+            if (ev.source === 'manual') {
+                sourceLabel = '手動追加';
+                sourceClass = 'bg-emerald-50 text-[#007B68] border-[#00A98F]/30';
+            } else if (ev.source === 'auto') {
+                sourceLabel = '自動取込';
+                sourceClass = 'bg-sky-50 text-sky-700 border-sky-200';
+            } else if (ev.source === 'baseline') {
+                sourceLabel = '初期登録';
+                sourceClass = 'bg-slate-100 text-slate-600 border-slate-200';
+            }
+
+            return { isRecentNew, sourceLabel, sourceClass };
+        }
+
+        function renderAll() {
+            renderDeadlineAlerts();
+            renderRecentImportSummary();
+            renderCalendar();
+            renderSelectedDayPanel();
+            renderMerchAndMonthlyLists();
+            renderRecentlyAddedLog();
+        }
+
+        function renderRecentImportSummary() {
+            const textEl = document.getElementById('recentImportSummaryText');
+            if (!textEl) return;
+
+            const sorted = getEventsSortedByAddedDesc();
+            if (sorted.length === 0) {
+                textEl.textContent = '登録されている予定はありません';
+                return;
+            }
+
+            const latest = sorted[0];
+            if (latest.addedDate) {
+                const sameDayCount = sorted.filter(item => item.addedDate === latest.addedDate).length;
+                textEl.textContent = `最新取込: ${formatSlashDate(latest.addedDate)}（${sameDayCount}件・全${sorted.length}件）`;
+            } else {
+                textEl.textContent = `登録済みスケジュール全${sorted.length}件`;
+            }
+        }
+
+        function renderDeadlineAlerts() {
+            const section = document.getElementById('deadlineAlertSection');
+            const listEl = document.getElementById('deadlineAlertList');
+            const todayLabel = document.getElementById('alertTodayLabel');
+            if (!section || !listEl) return;
+
+            const todayStr = getJstTodayStr();
+
+            if (todayLabel) {
+                todayLabel.textContent = `本日 ${formatDisplayDate(todayStr)} 時点`;
+            }
+
+            // 当日時点で終了日が0〜7日以内のものを抽出（未開始 startDate > todayStr も含む）
+            const urgentEvents = events
+                .map(ev => ({
+                    ...ev,
+                    daysLeft: calcDaysDiff(todayStr, ev.endDate),
+                    isNotStarted: ev.startDate > todayStr
+                }))
+                .filter(ev => ev.daysLeft >= 0 && ev.daysLeft <= 7)
+                .sort((a, b) => a.daysLeft - b.daysLeft || a.startDate.localeCompare(b.startDate));
+
+            if (urgentEvents.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            listEl.innerHTML = '';
+
+            urgentEvents.forEach(ev => {
+                const meta = CATEGORY_META[ev.category] || CATEGORY_META.event;
+                const remainBadgeText = ev.daysLeft === 0 ? '本日終了' : `残り${ev.daysLeft}日`;
+                const remainBadgeClass = ev.daysLeft <= 2
+                    ? 'bg-rose-600 text-white'
+                    : 'bg-amber-500 text-slate-950';
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white border border-rose-200/80 hover:border-rose-300 transition cursor-pointer active:scale-[0.99]';
+                row.onclick = () => openDetailModal(ev.id);
+
+                row.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 mb-1 flex-wrap">
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${remainBadgeClass}">${remainBadgeText}</span>
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${meta.badgeBg}">${meta.shortLabel}</span>
+                            ${ev.isNotStarted ? '<span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded">開始前</span>' : ''}
+                            <span class="text-[10px] font-bold text-slate-500">〜${formatDisplayDate(ev.endDate)}</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-800 leading-snug truncate">${escapeHtml(ev.title)}</p>
+                    </div>
+                    <svg class="w-4 h-4 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const monthLabel = document.getElementById('currentMonthLabel');
+            grid.innerHTML = '';
+
+            monthLabel.textContent = `${currentYear}年 ${currentMonth + 1}月`;
+
+            const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const todayStr = getJstTodayStr();
+
+            const filteredEvents = events.filter(matchesCategoryAndSearch);
+
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-day bg-slate-50/70';
+                grid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = formatDateStr(currentYear, currentMonth, day);
+                const dayOfWeek = new Date(currentYear, currentMonth, day).getDay();
+                const isToday = dateStr === todayStr;
+                const isSelected = dateStr === selectedDate;
+
+                const cell = document.createElement('div');
+                cell.className = `calendar-day relative flex flex-col pt-1 pb-1.5 cursor-pointer select-none ${
+                    isSelected
+                        ? 'bg-[#E6F7F4] ring-2 ring-inset ring-[#00A98F]'
+                        : isToday
+                        ? 'bg-emerald-50/40'
+                        : 'hover:bg-slate-50 active:bg-slate-100'
+                }`;
+
+                cell.onclick = () => {
+                    selectedDate = dateStr;
+                    renderCalendar();
+                    renderSelectedDayPanel();
+                };
+
+                const headerRow = document.createElement('div');
+                headerRow.className = 'flex items-center justify-between px-1.5 mb-1';
+
+                const numSpan = document.createElement('span');
+                numSpan.textContent = day;
+                numSpan.className = `text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full ${
+                    isToday
+                        ? 'bg-[#00A98F] text-white shadow-2xs'
+                        : dayOfWeek === 0
+                        ? 'text-rose-500'
+                        : dayOfWeek === 6
+                        ? 'text-sky-600'
+                        : 'text-slate-700'
+                }`;
+                headerRow.appendChild(numSpan);
+                cell.appendChild(headerRow);
+
+                const dayEvents = filteredEvents.filter(ev => isDateInRange(dateStr, ev.startDate, ev.endDate));
+                dayEvents.sort((a, b) => {
+                    const aMulti = a.startDate !== a.endDate ? 0 : 1;
+                    const bMulti = b.startDate !== b.endDate ? 0 : 1;
+                    if (aMulti !== bMulti) return aMulti - bMulti;
+                    return a.startDate.localeCompare(b.startDate);
+                });
+
+                const eventsContainer = document.createElement('div');
+                eventsContainer.className = 'flex flex-col gap-0.5 w-full overflow-hidden';
+
+                const maxVisible = 3;
+                dayEvents.slice(0, maxVisible).forEach(ev => {
+                    const meta = CATEGORY_META[ev.category] || CATEGORY_META.event;
+                    const isStart = ev.startDate === dateStr;
+                    const isEnd = ev.endDate === dateStr;
+                    const isSingle = isStart && isEnd;
+
+                    let roundClass = 'mx-0 rounded-none';
+                    if (isSingle) {
+                        roundClass = 'mx-1 rounded';
+                    } else if (isStart) {
+                        roundClass = 'ml-1 mr-0 rounded-l';
+                    } else if (isEnd) {
+                        roundClass = 'ml-0 mr-1 rounded-r';
+                    }
+
+                    const showText = isStart || dayOfWeek === 0 || day === 1;
+
+                    const bar = document.createElement('div');
+                    bar.className = `text-[9px] sm:text-[10px] font-bold px-1 h-3.5 sm:h-4 leading-3.5 sm:leading-4 truncate ${meta.barBg} ${roundClass}`;
+                    bar.textContent = showText ? ev.title : '\u00A0';
+                    eventsContainer.appendChild(bar);
+                });
+
+                if (dayEvents.length > maxVisible) {
+                    const more = document.createElement('div');
+                    more.className = 'text-[9px] font-bold text-slate-500 px-1.5 leading-none mt-0.5';
+                    more.textContent = `+${dayEvents.length - maxVisible}`;
+                    eventsContainer.appendChild(more);
+                }
+
+                cell.appendChild(eventsContainer);
+                grid.appendChild(cell);
+            }
+        }
+
+        function renderSelectedDayPanel() {
+            const header = document.getElementById('selectedDateHeader');
+            const container = document.getElementById('selectedDayEventsContainer');
+            const addBtn = document.getElementById('addForSelectedDayBtn');
+
+            header.textContent = `${formatFullDateWithWeekday(selectedDate)} の予定`;
+
+            if (isAdminMode) {
+                addBtn.classList.remove('hidden');
+                addBtn.classList.add('flex');
+            } else {
+                addBtn.classList.add('hidden');
+                addBtn.classList.remove('flex');
+            }
+
+            const dayEvents = events.filter(ev => {
+                return matchesCategoryAndSearch(ev) && isDateInRange(selectedDate, ev.startDate, ev.endDate);
+            });
+
+            if (dayEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-4 text-xs text-slate-400">
+                        この日に登録されている予定はありません
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            dayEvents.forEach(ev => {
+                const meta = CATEGORY_META[ev.category] || CATEGORY_META.event;
+                const periodText = ev.startDate === ev.endDate
+                    ? formatDisplayDate(ev.startDate)
+                    : `${formatDisplayDate(ev.startDate)} 〜 ${formatDisplayDate(ev.endDate)}`;
+
+                const card = document.createElement('div');
+                card.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition cursor-pointer flex items-center justify-between gap-2.5 active:scale-[0.99]';
+                card.onclick = () => openDetailModal(ev.id);
+
+                card.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 mb-1 flex-wrap">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${meta.badgeBg}">${meta.label}</span>
+                            <span class="text-[11px] font-bold text-slate-500">${periodText}</span>
+                            ${ev.url ? '<span class="text-[10px] font-bold text-[#007B68] bg-[#E6F7F4] px-1.5 py-0.5 rounded">公式リンク有</span>' : ''}
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">${escapeHtml(ev.title)}</p>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderMerchAndMonthlyLists() {
+            const merchContainer = document.getElementById('merchListContainer');
+            const monthlyContainer = document.getElementById('monthlyScheduleList');
+            const countBadge = document.getElementById('monthEventCount');
+
+            const monthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+            const monthStart = `${monthPrefix}-01`;
+            const monthEnd = `${monthPrefix}-31`;
+
+            const merchEvents = events
+                .filter(ev => {
+                    if (ev.category !== 'merch') return false;
+                    if (searchQuery) {
+                        const q = searchQuery.toLowerCase();
+                        const haystack = `${ev.title || ''} ${ev.description || ''}`.toLowerCase();
+                        if (!haystack.includes(q)) return false;
+                    }
+                    return ev.endDate >= monthStart && ev.startDate <= monthEnd;
+                })
+                .sort((a, b) => a.endDate.localeCompare(b.endDate));
+
+            if (merchEvents.length === 0) {
+                merchContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">表示中の月に該当する物販予定はありません</p>`;
+            } else {
+                merchContainer.innerHTML = '';
+                merchEvents.forEach(ev => {
+                    const card = document.createElement('div');
+                    card.className = 'p-3 rounded-xl bg-amber-50/60 border border-amber-200/80 hover:bg-amber-50 transition cursor-pointer active:scale-[0.99]';
+                    card.onclick = () => openDetailModal(ev.id);
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[10px] font-black text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded">
+                                ${formatDisplayDate(ev.startDate)} 〜 ${formatDisplayDate(ev.endDate)}
+                            </span>
+                            <span class="text-[10px] font-bold text-amber-700">${ev.url ? '公式リンク・詳細 ›' : '詳細 ›'}</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">${escapeHtml(ev.title)}</h4>
+                    `;
+                    merchContainer.appendChild(card);
+                });
+            }
+
+            const monthEvents = events
+                .filter(ev => {
+                    return matchesCategoryAndSearch(ev) && ev.endDate >= monthStart && ev.startDate <= monthEnd;
+                })
+                .sort((a, b) => a.startDate.localeCompare(b.startDate));
+
+            countBadge.textContent = `${monthEvents.length}件`;
+
+            if (monthEvents.length === 0) {
+                monthlyContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">該当するスケジュールはありません</p>`;
+            } else {
+                monthlyContainer.innerHTML = '';
+                monthEvents.forEach(ev => {
+                    const meta = CATEGORY_META[ev.category] || CATEGORY_META.event;
+                    const periodStr = ev.startDate === ev.endDate
+                        ? formatDisplayDate(ev.startDate)
+                        : `${formatDisplayDate(ev.startDate)}〜${formatDisplayDate(ev.endDate)}`;
+
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 hover:bg-slate-50 transition cursor-pointer active:scale-[0.99]';
+                    row.onclick = () => openDetailModal(ev.id);
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-[11px] font-black text-slate-600 bg-slate-100 px-2 py-1 rounded-lg shrink-0 min-w-[66px] text-center">
+                                ${periodStr}
+                            </span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1 mb-0.5">
+                                    <span class="inline-block text-[9px] font-bold px-1.5 py-0.2 rounded border ${meta.badgeBg}">${meta.shortLabel}</span>
+                                    ${ev.url ? '<span class="text-[9px] font-bold text-[#007B68]">🔗公式</span>' : ''}
+                                </div>
+                                <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(ev.title)}</p>
+                            </div>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                    `;
+                    monthlyContainer.appendChild(row);
+                });
+            }
+        }
+
+        function renderRecentlyAddedLog() {
+            const container = document.getElementById('recentlyAddedLogContainer');
+            const countBadge = document.getElementById('recentLogCount');
+            const footerBar = document.getElementById('recentLogFooterBar');
+            const toggleBtn = document.getElementById('toggleRecentLogBtn');
+            if (!container || !countBadge) return;
+
+            const todayStr = getJstTodayStr();
+            const sortedAll = getEventsSortedByAddedDesc();
+            countBadge.textContent = `全${sortedAll.length}件`;
+
+            if (sortedAll.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">まだ取り込まれた予定はありません</p>`;
+                if (footerBar) footerBar.classList.add('hidden');
+                return;
+            }
+
+            const visibleItems = isRecentLogExpanded
+                ? sortedAll
+                : sortedAll.slice(0, RECENT_LOG_INITIAL_LIMIT);
+
+            // 取込日ごとにグルーピングしてログ形式で表示
+            const groups = [];
+            const groupMap = new Map();
+
+            visibleItems.forEach(item => {
+                const key = item.addedDate || 'untracked';
+                if (!groupMap.has(key)) {
+                    const group = { key, items: [] };
+                    groupMap.set(key, group);
+                    groups.push(group);
+                }
+                groupMap.get(key).items.push(item);
+            });
+
+            container.innerHTML = '';
+
+            groups.forEach(group => {
+                const groupEl = document.createElement('div');
+                groupEl.className = 'space-y-1.5';
+
+                const headerLabel = group.key === 'untracked'
+                    ? '取込日未記録（既存データ）'
+                    : `${formatSlashDate(group.key)} 取り込み`;
+
+                const groupHeader = document.createElement('div');
+                groupHeader.className = 'flex items-center justify-between text-[11px] font-bold text-slate-600 px-1';
+                groupHeader.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-[#00A98F]"></span>
+                        <span>${headerLabel}</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400">${group.items.length}件</span>
+                `;
+                groupEl.appendChild(groupHeader);
+
+                const listWrapper = document.createElement('div');
+                listWrapper.className = 'ml-1 pl-3 border-l-2 border-[#00A98F]/25 space-y-2';
+
+                group.items.forEach(({ ev, addedDate }) => {
+                    const meta = CATEGORY_META[ev.category] || CATEGORY_META.event;
+                    const { isRecentNew, sourceLabel, sourceClass } = getSourceMeta(ev, addedDate, todayStr);
+                    const periodStr = ev.startDate === ev.endDate
+                        ? formatSlashDate(ev.startDate)
+                        : `${formatSlashDate(ev.startDate)} 〜 ${formatSlashDate(ev.endDate)}`;
+
+                    const row = document.createElement('div');
+                    row.className = 'p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-[#00A98F]/50 transition cursor-pointer active:scale-[0.99]';
+                    row.onclick = () => openDetailModal(ev.id);
+
+                    row.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                                    ${isRecentNew ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-500 text-white tracking-wider">NEW</span>' : ''}
+                                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${sourceClass}">${sourceLabel}</span>
+                                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border ${meta.badgeBg}">${meta.shortLabel}</span>
+                                    <span class="text-[10px] font-bold text-slate-500">予定: ${periodStr}</span>
+                                </div>
+                                <p class="text-xs font-bold text-slate-800 leading-snug">${escapeHtml(ev.title)}</p>
+                            </div>
+                            <button type="button" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-[#007B68] hover:bg-[#E6F7F4] transition" title="この予定の月をカレンダーで表示">
+                                月へ
+                            </button>
+                        </div>
+                    `;
+
+                    const jumpBtn = row.querySelector('button');
+                    if (jumpBtn) {
+                        jumpBtn.onclick = (eventObj) => {
+                            eventObj.stopPropagation();
+                            jumpToEventMonth(ev.startDate);
+                        };
+                    }
+
+                    listWrapper.appendChild(row);
+                });
+
+                groupEl.appendChild(listWrapper);
+                container.appendChild(groupEl);
+            });
+
+            if (footerBar && toggleBtn) {
+                if (sortedAll.length > RECENT_LOG_INITIAL_LIMIT) {
+                    footerBar.classList.remove('hidden');
+                    toggleBtn.textContent = isRecentLogExpanded
+                        ? `最新${RECENT_LOG_INITIAL_LIMIT}件のみ表示に戻す`
+                        : `過去のログもすべて表示（全${sortedAll.length}件）`;
+                } else {
+                    footerBar.classList.add('hidden');
+                }
+            }
+        }
+
+        // ==========================================
+        // 4. ナビゲーション・フィルター・検索・管理者切替
+        // ==========================================
+        window.changeMonth = function(diff) {
+            currentMonth += diff;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            selectedDate = formatDateStr(currentYear, currentMonth, 1);
+            renderAll();
+        };
+
+        window.goToToday = function() {
+            const todayStr = getJstTodayStr();
+            const [ty, tm, td] = todayStr.split('-').map(Number);
+            currentYear = ty;
+            currentMonth = tm - 1;
+            selectedDate = todayStr;
+            renderAll();
+            showToast(`${ty}年${tm}月${td}日（今日）に移動しました`);
+        };
+
+        window.jumpToEventMonth = function(dateStr) {
+            if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
+            const [y, m] = dateStr.split('-').map(Number);
+            currentYear = y;
+            currentMonth = m - 1;
+            selectedDate = dateStr;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`${y}年${m}月のカレンダーへ移動しました`);
+        };
+
+        window.setFilter = function(filter) {
+            activeFilter = filter;
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#00A98F] text-white shadow-sm transition';
+                } else {
+                    btn.className = 'filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-1.5';
+                }
+            });
+            renderAll();
+        };
+
+        window.setSearchQuery = function(value) {
+            searchQuery = (value || '').trim();
+            const inputEl = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (inputEl && inputEl.value !== value) {
+                inputEl.value = value || '';
+            }
+            if (clearBtn) {
+                if (searchQuery) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+            }
+            renderCalendar();
+            renderSelectedDayPanel();
+            renderMerchAndMonthlyLists();
+        };
+
+        window.toggleRecentLogExpand = function() {
+            isRecentLogExpanded = !isRecentLogExpanded;
+            renderRecentlyAddedLog();
+        };
+
+        window.toggleAdminMode = function() {
+            isAdminMode = !isAdminMode;
+            const btn = document.getElementById('adminToggleBtn');
+            const statusText = document.getElementById('adminStatusText');
+            const banner = document.getElementById('adminBanner');
+            const fab = document.getElementById('fabAddBtn');
+
+            if (isAdminMode) {
+                btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all border border-amber-300 bg-[#F5A623] text-slate-900 shadow-sm active:scale-95';
+                statusText.textContent = '編集: ON';
+                banner.classList.remove('hidden');
+                fab.classList.remove('hidden');
+                fab.classList.add('flex');
+                showToast('管理者モードをONにしました');
+            } else {
+                btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all border border-white/30 bg-black/20 hover:bg-black/30 text-white active:scale-95';
+                statusText.textContent = '編集: OFF';
+                banner.classList.add('hidden');
+                fab.classList.add('hidden');
+                fab.classList.remove('flex');
+                showToast('閲覧モードに戻りました');
+            }
+            renderSelectedDayPanel();
+        };
+
+        // ==========================================
+        // 5. モーダル ＆ リアルタイムデータ保存・削除
+        // ==========================================
+        window.openShareInfoModal = function() {
+            const modal = document.getElementById('shareModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.openDetailModal = function(eventId) {
+            const ev = events.find(e => e.id === eventId);
+            if (!ev) return;
+
+            const meta = CATEGORY_META[ev.category] || CATEGORY_META.event;
+            document.getElementById('detailModalHeader').className = `px-5 py-4 text-white flex items-center justify-between ${meta.headerBg}`;
+            document.getElementById('detailCategoryBadge').textContent = meta.label;
+            document.getElementById('detailTitle').textContent = ev.title;
+            document.getElementById('detailPeriod').textContent = ev.startDate === ev.endDate
+                ? `日程: ${formatFullDateWithWeekday(ev.startDate)}`
+                : `期間: ${formatFullDateWithWeekday(ev.startDate)} 〜 ${formatFullDateWithWeekday(ev.endDate)}`;
+
+            const addedMetaEl = document.getElementById('detailAddedMeta');
+            if (addedMetaEl) {
+                const addedDate = getEventAddedDateStr(ev);
+                if (addedDate) {
+                    const { sourceLabel } = getSourceMeta(ev, addedDate, getJstTodayStr());
+                    addedMetaEl.textContent = `取込日: ${formatSlashDate(addedDate)}（${sourceLabel}）`;
+                    addedMetaEl.classList.remove('hidden');
+                } else {
+                    addedMetaEl.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('detailDescription').textContent = ev.description || '詳細メモはありません。';
+
+            const linkWrapper = document.getElementById('detailLinkWrapper');
+            const linkEl = document.getElementById('detailLink');
+            const linkDomainEl = document.getElementById('detailLinkDomain');
+            if (ev.url) {
+                linkEl.href = ev.url;
+                linkDomainEl.textContent = ev.url;
+                linkWrapper.classList.remove('hidden');
+            } else {
+                linkWrapper.classList.add('hidden');
+            }
+
+            const jumpMonthBtn = document.getElementById('detailJumpMonthBtn');
+            if (jumpMonthBtn) {
+                jumpMonthBtn.onclick = () => {
+                    closeModal('detailModal');
+                    jumpToEventMonth(ev.startDate);
+                };
+            }
+
+            const googleCalBtn = document.getElementById('detailGoogleCalBtn');
+            const fallbackBox = document.getElementById('googleCalFallbackBox');
+            const rawUrlInput = document.getElementById('googleCalRawUrlInput');
+            const gcalUrl = buildGoogleCalendarUrl(ev);
+
+            if (fallbackBox) fallbackBox.classList.add('hidden');
+            if (rawUrlInput) rawUrlInput.value = gcalUrl;
+
+            if (googleCalBtn) {
+                googleCalBtn.onclick = () => {
+                    const popup = window.open(gcalUrl, '_blank', 'noopener,noreferrer');
+                    if (fallbackBox) {
+                        fallbackBox.classList.remove('hidden');
+                    }
+                    if (!popup) {
+                        showToast('別タブがブロックされたため、下のコピー/.icsをご利用ください');
+                    } else {
+                        showToast('Googleカレンダー登録画面を開きました');
+                    }
+                };
+            }
+
+            const copyBtn = document.getElementById('copyGoogleCalUrlBtn');
+            if (copyBtn) {
+                copyBtn.onclick = () => {
+                    if (rawUrlInput) {
+                        rawUrlInput.select();
+                        rawUrlInput.setSelectionRange(0, 99999);
+                        try {
+                            document.execCommand('copy');
+                            showToast('Googleカレンダー登録URLをコピーしました');
+                        } catch (err) {
+                            showToast('URL欄を長押ししてコピーしてください');
+                        }
+                    }
+                };
+            }
+
+            const icsBtn = document.getElementById('downloadIcsBtn');
+            if (icsBtn) {
+                icsBtn.onclick = () => {
+                    downloadEventIcs(ev);
+                };
+            }
+
+            const adminActions = document.getElementById('detailAdminActions');
+            if (isAdminMode) {
+                adminActions.classList.remove('hidden');
+                document.getElementById('editEventBtn').onclick = () => {
+                    closeModal('detailModal');
+                    openEditModal(ev.id);
+                };
+                document.getElementById('deleteEventBtn').onclick = () => {
+                    openDeleteConfirm(ev.id);
+                };
+            } else {
+                adminActions.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.openCreateModalForSelectedDate = function() {
+            if (!isAdminMode) return;
+            document.getElementById('formModalTitle').textContent = '新しい予定を追加';
+            document.getElementById('eventIdInput').value = '';
+            document.getElementById('eventTitleInput').value = '';
+            document.getElementById('eventCategoryInput').value = 'merch';
+            document.getElementById('eventStartInput').value = selectedDate;
+            document.getElementById('eventEndInput').value = selectedDate;
+            document.getElementById('eventDescInput').value = '';
+            document.getElementById('eventUrlInput').value = '';
+
+            const modal = document.getElementById('formModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        function openEditModal(eventId) {
+            const ev = events.find(e => e.id === eventId);
+            if (!ev) return;
+
+            document.getElementById('formModalTitle').textContent = '予定を編集';
+            document.getElementById('eventIdInput').value = ev.id;
+            document.getElementById('eventTitleInput').value = ev.title;
+            document.getElementById('eventCategoryInput').value = ev.category;
+            document.getElementById('eventStartInput').value = ev.startDate;
+            document.getElementById('eventEndInput').value = ev.endDate;
+            document.getElementById('eventDescInput').value = ev.description || '';
+            document.getElementById('eventUrlInput').value = ev.url || '';
+
+            const modal = document.getElementById('formModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.saveEvent = async function(e) {
+            e.preventDefault();
+            const idInput = document.getElementById('eventIdInput').value;
+            const title = document.getElementById('eventTitleInput').value.trim();
+            const category = document.getElementById('eventCategoryInput').value;
+            const startDate = document.getElementById('eventStartInput').value;
+            let endDate = document.getElementById('eventEndInput').value;
+            const description = document.getElementById('eventDescInput').value.trim();
+            const url = document.getElementById('eventUrlInput').value.trim();
+
+            if (!title || !startDate || !endDate) return;
+            if (endDate < startDate) {
+                endDate = startDate;
+            }
+
+            const now = Date.now();
+            const todayStr = getJstTodayStr();
+            const existing = idInput ? events.find(item => item.id === idInput) : null;
+            const eventId = idInput || ('ev_' + now + '_' + Math.random().toString(36).slice(2, 6));
+            const payload = {
+                title,
+                category,
+                startDate,
+                endDate,
+                description,
+                url,
+                addedAt: existing ? (existing.addedAt || timestampMsToJstDateStr(existing.createdAt) || todayStr) : todayStr,
+                createdAt: existing ? (existing.createdAt || now) : now,
+                source: existing ? (existing.source || 'manual') : 'manual',
+                updatedAt: now
+            };
+
+            const submitBtn = document.getElementById('submitEventBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '保存中...';
+
+            try {
+                if (isCloudReady && db && currentUser) {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'sidem_schedules', eventId);
+                    await setDoc(docRef, payload);
+                    showToast(idInput ? '予定を更新して全員に共有しました' : '新しい予定を追加して共有しました');
+                } else {
+                    if (idInput) {
+                        const idx = events.findIndex(item => item.id === idInput);
+                        if (idx !== -1) events[idx] = { id: eventId, ...payload };
+                    } else {
+                        events.push({ id: eventId, ...payload });
+                    }
+                    renderAll();
+                    showToast('ローカルに予定を保存しました（ログに反映）');
+                }
+                selectedDate = startDate;
+                closeModal('formModal');
+            } catch (err) {
+                console.error('保存エラー:', err);
+                showToast('保存中にエラーが発生しました');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '保存して全員に共有';
+            }
+        };
+
+        function openDeleteConfirm(eventId) {
+            const modal = document.getElementById('confirmDeleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('confirmDeleteExecBtn').onclick = async () => {
+                try {
+                    if (isCloudReady && db && currentUser) {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'sidem_schedules', eventId);
+                        await deleteDoc(docRef);
+                        showToast('予定を削除しました');
+                    } else {
+                        events = events.filter(e => e.id !== eventId);
+                        renderAll();
+                        showToast('予定を削除しました');
+                    }
+                    closeModal('confirmDeleteModal');
+                    closeModal('detailModal');
+                } catch (err) {
+                    console.error('削除エラー:', err);
+                    showToast('削除に失敗しました');
+                }
+            };
+        }
+
+        window.closeModal = function(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function buildGoogleCalendarUrl(ev) {
+            const startCompact = ev.startDate.replace(/-/g, '');
+            const [ey, em, ed] = ev.endDate.split('-').map(Number);
+            const endNext = new Date(Date.UTC(ey, em - 1, ed + 1));
+            const endCompact = `${endNext.getUTCFullYear()}${String(endNext.getUTCMonth() + 1).padStart(2, '0')}${String(endNext.getUTCDate()).padStart(2, '0')}`;
+
+            const detailsParts = [];
+            if (ev.description) detailsParts.push(ev.description);
+            if (ev.url) detailsParts.push(`公式情報ソース: ${ev.url}`);
+            detailsParts.push('※315プロ 予定＆物販カレンダーより登録');
+
+            const params = new URLSearchParams({
+                action: 'TEMPLATE',
+                text: ev.title,
+                dates: `${startCompact}/${endCompact}`,
+                details: detailsParts.join('\n\n')
+            });
+
+            return `https://calendar.google.com/calendar/render?${params.toString()}`;
+        }
+
+        function downloadEventIcs(ev) {
+            const startCompact = ev.startDate.replace(/-/g, '');
+            const [ey, em, ed] = ev.endDate.split('-').map(Number);
+            const endNext = new Date(Date.UTC(ey, em - 1, ed + 1));
+            const endCompact = `${endNext.getUTCFullYear()}${String(endNext.getUTCMonth() + 1).padStart(2, '0')}${String(endNext.getUTCDate()).padStart(2, '0')}`;
+
+            const descLines = [];
+            if (ev.description) descLines.push(ev.description);
+            if (ev.url) descLines.push(`公式情報ソース: ${ev.url}`);
+            const escapedSummary = ev.title.replace(/,/g, '\\,').replace(/\n/g, '\\n');
+            const escapedDesc = descLines.join('\\n').replace(/,/g, '\\,');
+
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//315 PRODUCTION UNOFFICIAL SCHEDULE//JP',
+                'BEGIN:VEVENT',
+                `UID:${ev.id}@315schedule`,
+                `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+                `DTSTART;VALUE=DATE:${startCompact}`,
+                `DTEND;VALUE=DATE:${endCompact}`,
+                `SUMMARY:${escapedSummary}`,
+                `DESCRIPTION:${escapedDesc}`,
+                ev.url ? `URL:${ev.url}` : '',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].filter(Boolean).join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const blobUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = `${ev.startDate}_315schedule.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+            showToast('カレンダーファイル(.ics)を保存しました');
+        }
+
+        // 起動：通信待ちをせず即座に初期画面を描画してから、裏側でリアルタイム同期を接続する
+        renderAll();
+        initRealtimeSync();
+    </script>
+</body>
+</html>

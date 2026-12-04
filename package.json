@@ -1,0 +1,10 @@
+{
+  "name": "315-production-schedule",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "node scripts/fetch_schedule.mjs",
+    "update:dry": "node scripts/fetch_schedule.mjs --dry-run"
+  }
+}
