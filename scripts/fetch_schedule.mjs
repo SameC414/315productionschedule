@@ -17,6 +17,21 @@ const isDryRun = process.argv.includes('--dry-run');
 const usePlaywright = process.env.USE_PLAYWRIGHT === 'true';
 const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim().replace(/^['"]|['"]$/g, '');
 const geminiModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+const DEFAULT_FALLBACK_MODELS = ['gemini-3.5-flash', 'gemini-3-flash'];
+const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function getCandidateModels() {
+    const envFallbacks = (process.env.GEMINI_FALLBACK_MODELS || '')
+        .split(',')
+        .map((m) => m.trim())
+        .filter(Boolean);
+    const list = [geminiModel, ...(envFallbacks.length > 0 ? envFallbacks : DEFAULT_FALLBACK_MODELS)];
+    return [...new Set(list)];
+}
 
 function getJstTodayStr(nowMs = Date.now()) {
     const jstNow = new Date(nowMs + JST_OFFSET_MS);
@@ -201,33 +216,77 @@ async function extractNewEventsWithGemini(fetchedPages, existingEvents, todayStr
         sourceDump
     ].join('\n');
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`;
-    const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': geminiApiKey
-        },
-        body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-                responseMimeType: 'application/json',
-                temperature: 0.1
-            }
-        })
+    const requestBody = JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.1
+        }
     });
 
-    if (!res.ok) {
-        const body = await res.text();
-        throw new Error(`Gemini API error ${res.status}: ${body.slice(0, 300)}`);
+    const candidateModels = getCandidateModels();
+    let lastError = null;
+
+    for (const model of candidateModels) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const maxAttempts = 3;
+
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 45000);
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    signal: controller.signal,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-goog-api-key': geminiApiKey
+                    },
+                    body: requestBody
+                });
+
+                if (res.ok) {
+                    const payload = await res.json();
+                    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!rawText) return [];
+                    const parsed = JSON.parse(rawText);
+                    return Array.isArray(parsed?.newEvents) ? parsed.newEvents : [];
+                }
+
+                const body = await res.text();
+                lastError = new Error(`Gemini API error ${res.status} (${model}): ${body.slice(0, 300)}`);
+
+                if (RETRYABLE_STATUSES.has(res.status) && attempt < maxAttempts) {
+                    const waitMs = attempt === 1 ? 4000 : 10000;
+                    console.warn(`  [Retry] ${model} returned ${res.status} (attempt ${attempt}/${maxAttempts}), waiting ${waitMs / 1000}s...`);
+                    await sleep(waitMs);
+                    continue;
+                }
+
+                // 404 or exhausted transient retries -> try next fallback model if available
+                if (res.status === 404 || RETRYABLE_STATUSES.has(res.status)) {
+                    console.warn(`  [Fallback] ${model} failed with ${res.status}; trying next model if available.`);
+                    break;
+                }
+
+                throw lastError;
+            } catch (err) {
+                lastError = err;
+                const isAbortOrNetwork = err.name === 'AbortError' || err.cause?.code || !String(err.message).startsWith('Gemini API error');
+                if (isAbortOrNetwork && attempt < maxAttempts) {
+                    const waitMs = attempt === 1 ? 4000 : 10000;
+                    console.warn(`  [Retry] ${model} network/timeout (${err.message}), waiting ${waitMs / 1000}s...`);
+                    await sleep(waitMs);
+                    continue;
+                }
+                if (!isAbortOrNetwork) throw err;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
     }
 
-    const payload = await res.json();
-    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) return [];
-
-    const parsed = JSON.parse(rawText);
-    return Array.isArray(parsed?.newEvents) ? parsed.newEvents : [];
+    throw lastError || new Error('All Gemini models failed.');
 }
 
 function validateAndFilterNewEvents(candidates, existingEvents, todayStr) {
