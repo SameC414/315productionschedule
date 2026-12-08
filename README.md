@@ -34,7 +34,7 @@
 
 1. リポジトリの **Settings → Secrets and variables → Actions** を開く
 2. **New repository secret** から `GEMINI_API_KEY` を登録
-3. （任意）取得元ページが JavaScript 動的描画で本文が取れない場合は、**Variables** タブに `USE_PLAYWRIGHT` = `true` を追加
+3. （任意）GitHub Actions では JS 動的描画ページ取得のため Playwright が標準で有効です（無効化したい場合のみ **Variables** タブに `USE_PLAYWRIGHT` = `false`、使用モデルを変えたい場合は `GEMINI_MODEL` を追加）
 4. （任意）取得元 URL を変更・追加したい場合は、**Variables** タブに `SCHEDULE_SOURCES`（カンマ区切り URL）を追加
 
 ### 5. 動作テスト
