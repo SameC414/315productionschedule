@@ -16,7 +16,7 @@ const DEFAULT_SOURCES = [
 const isDryRun = process.argv.includes('--dry-run');
 const usePlaywright = process.env.USE_PLAYWRIGHT === 'true';
 const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim().replace(/^['"]|['"]$/g, '');
-const geminiModel = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+const geminiModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
 
 function getJstTodayStr(nowMs = Date.now()) {
     const jstNow = new Date(nowMs + JST_OFFSET_MS);
@@ -69,8 +69,9 @@ function htmlToReadableTextAndLinks(html, baseUrl) {
         .trim();
 
     return {
-        text: text.slice(0, 12000),
-        links: links.slice(0, 80).join('\n')
+        text: text.slice(0, 20000),
+        links: links.slice(0, 120).join('\n'),
+        linksCount: Math.min(links.length, 120)
     };
 }
 
@@ -106,7 +107,9 @@ async function fetchSources(urls) {
                 });
                 for (const url of urls) {
                     try {
-                        await page.goto(url, { waitUntil: 'networkidle', timeout: 25000 });
+                        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 25000 });
+                        await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+                        await page.waitForTimeout(2000);
                         const html = await page.content();
                         const parsed = htmlToReadableTextAndLinks(html, url);
                         results.push({ url, ok: true, ...parsed });
@@ -296,7 +299,7 @@ async function main() {
     const fetchedPages = await fetchSources(sources);
     for (const p of fetchedPages) {
         if (p.ok) {
-            console.log(`  [OK] ${p.url} (text: ${p.text.length} chars)`);
+            console.log(`  [OK] ${p.url} (text: ${p.text.length} chars, links: ${p.linksCount || 0})`);
         } else {
             console.log(`  [NG] ${p.url} (${p.error})`);
         }
