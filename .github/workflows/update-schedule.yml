@@ -22,8 +22,8 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install Playwright (optional for SPA pages)
-        if: vars.USE_PLAYWRIGHT == 'true'
+      - name: Install Playwright (for JS-rendered official pages)
+        if: vars.USE_PLAYWRIGHT != 'false'
         run: |
           npm install --no-save playwright
           npx playwright install chromium
@@ -32,7 +32,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          USE_PLAYWRIGHT: ${{ vars.USE_PLAYWRIGHT }}
+          USE_PLAYWRIGHT: ${{ vars.USE_PLAYWRIGHT || 'true' }}
           SCHEDULE_SOURCES: ${{ vars.SCHEDULE_SOURCES }}
         run: node scripts/fetch_schedule.mjs
 
