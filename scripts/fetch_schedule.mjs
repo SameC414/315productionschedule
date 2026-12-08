@@ -15,8 +15,8 @@ const DEFAULT_SOURCES = [
 
 const isDryRun = process.argv.includes('--dry-run');
 const usePlaywright = process.env.USE_PLAYWRIGHT === 'true';
-const geminiApiKey = process.env.GEMINI_API_KEY || '';
-const geminiModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim().replace(/^['"]|['"]$/g, '');
+const geminiModel = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
 
 function getJstTodayStr(nowMs = Date.now()) {
     const jstNow = new Date(nowMs + JST_OFFSET_MS);
@@ -198,10 +198,13 @@ async function extractNewEventsWithGemini(fetchedPages, existingEvents, todayStr
         sourceDump
     ].join('\n');
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`;
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': geminiApiKey
+        },
         body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: {
@@ -291,9 +294,17 @@ async function main() {
     const sources = getSources();
     console.log(`Checking ${sources.length} official source(s) at ${nowIso} (JST ${todayStr})...`);
     const fetchedPages = await fetchSources(sources);
+    for (const p of fetchedPages) {
+        if (p.ok) {
+            console.log(`  [OK] ${p.url} (text: ${p.text.length} chars)`);
+        } else {
+            console.log(`  [NG] ${p.url} (${p.error})`);
+        }
+    }
 
     let newEvents = [];
     if (geminiApiKey) {
+        console.log(`Gemini key check: length=${geminiApiKey.length}, prefixAIza=${geminiApiKey.startsWith('AIza')}, model=${geminiModel}`);
         const candidates = await extractNewEventsWithGemini(fetchedPages, existingEvents, todayStr);
         newEvents = validateAndFilterNewEvents(candidates, existingEvents, todayStr);
     } else {
