@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-04T15:00:00Z",
-  "lastCheckAt": "2026-12-09T18:45:51.839Z",
-  "lastAddedCount": 0,
+  "updatedAt": "2026-12-10T18:59:34.259Z",
+  "lastCheckAt": "2026-12-10T18:59:34.259Z",
+  "lastAddedCount": 2,
   "events": [
     {
       "id": "official_202611_1",
@@ -242,6 +242,30 @@
       "url": "https://idolmaster-official.jp/news/01_20239",
       "addedAt": "2026-12-04",
       "source": "baseline"
+    },
+    {
+      "id": "auto_20261212_fd34nz",
+      "title": "バンプレスト「ほわぬい」クレーンゲーム登場",
+      "category": "merch",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "description": "全アイドルがほわぬいになってクレーンゲームに登場予定",
+      "url": "https://idolmaster-official.jp/news/01_20556",
+      "addedAt": "2026-12-11",
+      "createdAt": 1796929200012,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261212_163pm3b",
+      "title": "アイドルマスター SideM MフェステーマソングCD発売記念 315プロNight! 出張版 公開録音イベント",
+      "category": "event",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "description": "1回目：12:30開場/13:30開演／2回目：16:00開場/17:00開演",
+      "url": "https://www.lantis.jp/sidem/event/",
+      "addedAt": "2026-12-11",
+      "createdAt": 1796929200013,
+      "source": "auto"
     }
   ]
 }
