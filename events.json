@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10T18:59:34.259Z",
-  "lastCheckAt": "2026-12-10T18:59:34.259Z",
-  "lastAddedCount": 2,
+  "updatedAt": "2026-12-11T18:56:45.586Z",
+  "lastCheckAt": "2026-12-11T18:56:45.586Z",
+  "lastAddedCount": 3,
   "events": [
     {
       "id": "official_202611_1",
@@ -265,6 +265,42 @@
       "url": "https://www.lantis.jp/sidem/event/",
       "addedAt": "2026-12-11",
       "createdAt": 1796929200013,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261212_1i8xhsw",
+      "title": "アイドルマスター SideM ～Mフェス2026・クリスマスクルーズ～＠神戸",
+      "category": "event",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "description": "アイドルマスター SideM ～Mフェス2026・クリスマスクルーズ～＠神戸が開催されます。",
+      "url": "https://travel.willer.co.jp/entertainment/sidem/christmas-cruise-2026/?mid=357&aid=539&utm_source=twitter&utm_medium=social",
+      "addedAt": "2026-12-12",
+      "createdAt": 1797015423825,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261211_dmch4u",
+      "title": "「Mフェス2026 in Winter Wonderland × 315!!!SHOP」オリジナルグッズ ASOBI STORE販売開始",
+      "category": "merch",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-11",
+      "description": "「Mフェス2026 in Winter Wonderland × 315!!!SHOP」オリジナルグッズがASOBI STOREにて販売開始しました。",
+      "url": "https://idolmaster-official.jp/news/01_20589",
+      "addedAt": "2026-12-12",
+      "createdAt": 1797015423826,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261218_1hzwa22",
+      "title": "ながますコラボ開催",
+      "category": "event",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-18",
+      "description": "長野での「ながます」コラボが開催されます。",
+      "url": "https://idolmaster-official.jp/news/01_20593",
+      "addedAt": "2026-12-12",
+      "createdAt": 1797015423827,
       "source": "auto"
     }
   ]
