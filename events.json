@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-11T18:56:45.586Z",
-  "lastCheckAt": "2026-12-12T18:47:03.407Z",
-  "lastAddedCount": 0,
+  "updatedAt": "2026-12-13T18:49:29.882Z",
+  "lastCheckAt": "2026-12-13T18:49:29.882Z",
+  "lastAddedCount": 1,
   "events": [
     {
       "id": "official_202611_1",
@@ -301,6 +301,18 @@
       "url": "https://idolmaster-official.jp/news/01_20593",
       "addedAt": "2026-12-12",
       "createdAt": 1797015423827,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261213_1kzp19j",
+      "title": "バースデー記念グッズ「THE IDOLM@STER SideM 315 Celebration Bouquet」受注締切",
+      "category": "merch",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "description": "3月にお誕生日を迎えるアイドルたちのバースデー記念グッズの受注期間終了日。",
+      "url": "https://idolmaster-official.jp/news/01_20592",
+      "addedAt": "2026-12-14",
+      "createdAt": 1797187789268,
       "source": "auto"
     }
   ]
