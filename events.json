@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-13T18:49:29.882Z",
-  "lastCheckAt": "2026-12-16T18:24:24.899Z",
-  "lastAddedCount": 0,
+  "updatedAt": "2026-12-17T18:22:42.126Z",
+  "lastCheckAt": "2026-12-17T18:22:42.126Z",
+  "lastAddedCount": 1,
   "events": [
     {
       "id": "official_202611_1",
@@ -313,6 +313,18 @@
       "url": "https://idolmaster-official.jp/news/01_20592",
       "addedAt": "2026-12-14",
       "createdAt": 1797187789268,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261217_ilcgl7",
+      "title": "【SideMプロミ2027】「THE IDOLM@STER SideM PRODUCER MEETING ～AJewelholIc!!!～」アソビストア一般会員先行申込受付開始",
+      "category": "event",
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-17",
+      "description": "「THE IDOLM@STER SideM PRODUCER MEETING ～AJewelholIc!!!～」のアソビストア一般会員先行のお申し込み受付が本日12:00よりスタートしました。",
+      "url": "https://idolmaster-official.jp/news/01_20624",
+      "addedAt": "2026-12-18",
+      "createdAt": 1797531782907,
       "source": "auto"
     }
   ]
