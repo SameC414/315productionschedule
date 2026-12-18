@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-17T18:22:42.126Z",
-  "lastCheckAt": "2026-12-17T18:22:42.126Z",
-  "lastAddedCount": 1,
+  "updatedAt": "2026-12-18T18:24:18.690Z",
+  "lastCheckAt": "2026-12-18T18:24:18.690Z",
+  "lastAddedCount": 4,
   "events": [
     {
       "id": "official_202611_1",
@@ -325,6 +325,54 @@
       "url": "https://idolmaster-official.jp/news/01_20624",
       "addedAt": "2026-12-18",
       "createdAt": 1797531782907,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20270105_97w5jf",
+      "title": "歌舞伎×彩 POP UP SHOP「紫彩三本桜」詳細情報解禁",
+      "category": "merch",
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-05",
+      "description": "2027年1月5日(火)より開催の歌舞伎×彩 POP UP SHOP『紫彩三本桜』の詳細情報が解禁されました。",
+      "url": "https://idolmaster-official.jp/news/01_20625",
+      "addedAt": "2026-12-19",
+      "createdAt": 1797618281375,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20270114_tuktz2",
+      "title": "「アイドルマスター SideM × 日販」書店コラボキャンペーン開催",
+      "category": "merch",
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-14",
+      "description": "2027年1月14日(木)より、「アイドルマスター SideM × 日販」の書店コラボキャンペーンが開催されます。",
+      "url": "https://idolmaster-official.jp/news/01_20607",
+      "addedAt": "2026-12-19",
+      "createdAt": 1797618281376,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261218_sv7svd",
+      "title": "【チケット申込期限】SideM×シャニマス SPARKLE SHOWDOWN 一般会員先行（〜2027/1/24 23:59）",
+      "category": "event",
+      "startDate": "2026-12-18",
+      "endDate": "2027-01-24",
+      "description": "「THE IDOLM@STER SideM × SHINY COLORS SPARKLE SHOWDOWN」一般会員先行の申込受付期間です。",
+      "url": "https://idolmaster-official.jp/news/01_20582",
+      "addedAt": "2026-12-19",
+      "createdAt": 1797618281377,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20270201_zhxi88",
+      "title": "アイドルマスター SideM と JR九州のコラボ開催",
+      "category": "merch",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-01",
+      "description": "熊本を元気に！JR九州とのコラボレーション企画が2027年2月1日(月)より開催されます。",
+      "url": "https://idolmaster-official.jp/news/01_20623",
+      "addedAt": "2026-12-19",
+      "createdAt": 1797618281378,
       "source": "auto"
     }
   ]
