@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18T18:24:18.690Z",
-  "lastCheckAt": "2026-12-18T18:24:18.690Z",
-  "lastAddedCount": 4,
+  "updatedAt": "2026-12-19T18:16:02.293Z",
+  "lastCheckAt": "2026-12-19T18:16:02.293Z",
+  "lastAddedCount": 1,
   "events": [
     {
       "id": "official_202611_1",
@@ -373,6 +373,18 @@
       "url": "https://idolmaster-official.jp/news/01_20623",
       "addedAt": "2026-12-19",
       "createdAt": 1797618281378,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20270115_mh7tff",
+      "title": "【SideMシャニマス対バンライブ】アイドルマスター SideM × シャイニーカラーズ パッション！シャイニー！大激突！グッズもバチバチ！対バン生配信！",
+      "category": "media",
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-15",
+      "description": "2027年1月15日(金) 19:00より、SideMとシャニマスの対バン生配信が実施予定。",
+      "url": "https://idolmaster-official.jp/news/01_20585",
+      "addedAt": "2026-12-20",
+      "createdAt": 1797704183764,
       "source": "auto"
     }
   ]
