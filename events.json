@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-19T18:16:02.293Z",
-  "lastCheckAt": "2026-12-21T18:24:29.307Z",
-  "lastAddedCount": 0,
+  "updatedAt": "2026-12-22T18:26:54.912Z",
+  "lastCheckAt": "2026-12-22T18:26:54.912Z",
+  "lastAddedCount": 4,
   "events": [
     {
       "id": "official_202611_1",
@@ -385,6 +385,54 @@
       "url": "https://idolmaster-official.jp/news/01_20585",
       "addedAt": "2026-12-20",
       "createdAt": 1797704183764,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261226_st3dmq",
+      "title": "【チケット申込期限】3rdLIVE&MEETING ＜東京公演＞現地チケット アソビストア一般会員3次先行（〜2027/1/24 23:59）",
+      "category": "event",
+      "startDate": "2026-12-26",
+      "endDate": "2027-01-24",
+      "description": "3rdLIVE&MEETINGの＜名古屋公演＞現地チケット一般発売（先着）・＜東京公演＞現地チケット アソビストア一般会員3次先行の受付開始および申込期限",
+      "url": "https://idolmaster-official.jp/news/01_20644",
+      "addedAt": "2026-12-23",
+      "createdAt": 1797964033701,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261222_187nlj3",
+      "title": "F＠NTASTIC BATTLE FES ～Wanna step in～ 長野公演一般発売2次(先着)",
+      "category": "event",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-25",
+      "description": "F＠NTASTIC BATTLE FES ～Wanna step in～ 長野公演一般発売2次(先着)のお申し込み受付",
+      "url": "https://idolmaster-official.jp/news/01_20672",
+      "addedAt": "2026-12-23",
+      "createdAt": 1797964033702,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261224_r3ctsp",
+      "title": "F＠NTASTIC BATTLE FES ～Wanna step in～ 幕張公演一般発売(先着)",
+      "category": "event",
+      "startDate": "2026-12-24",
+      "endDate": "2027-01-22",
+      "description": "F＠NTASTIC BATTLE FES ～Wanna step in～ 幕張公演一般発売(先着)のお申し込み受付",
+      "url": "https://idolmaster-official.jp/news/01_20672",
+      "addedAt": "2026-12-23",
+      "createdAt": 1797964033703,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261222_wezhud",
+      "title": "SideM×クッピーラムネコラボ催事 開催",
+      "category": "merch",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-22",
+      "description": "SideM×クッピーラムネコラボ催事の開催決定",
+      "url": "https://idolmaster-official.jp/news/01_20653",
+      "addedAt": "2026-12-23",
+      "createdAt": 1797964033704,
       "source": "auto"
     }
   ]
