@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T18:26:54.912Z",
-  "lastCheckAt": "2026-12-23T18:29:48.218Z",
-  "lastAddedCount": 0,
+  "updatedAt": "2026-12-24T18:24:13.103Z",
+  "lastCheckAt": "2026-12-24T18:24:13.103Z",
+  "lastAddedCount": 2,
   "events": [
     {
       "id": "official_202611_1",
@@ -433,6 +433,30 @@
       "url": "https://idolmaster-official.jp/news/01_20653",
       "addedAt": "2026-12-23",
       "createdAt": 1797964033704,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261224_b1ywja",
+      "title": "天道輝＆秋月涼、ピエール＆秋山隼人、黒野玄武＆眉見鋭心、伊瀬谷四季＆古論クリスプロデュース食器・記念グッズ受注販売",
+      "category": "merch",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "description": "天道輝＆秋月涼、ピエール＆秋山隼人、黒野玄武＆眉見鋭心、伊瀬谷四季＆古論クリスがプロデュースした食器および描きおろしイラストを使用した記念グッズの受注販売がスタート。",
+      "url": "https://idolmaster-official.jp/news/01_20595",
+      "addedAt": "2026-12-25",
+      "createdAt": 1798136681258,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20270121_fj21yn",
+      "title": "- THE LOYAL FELLOWS- DRAMATIC STARS × HUB 開催",
+      "category": "event",
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-21",
+      "description": "「- THE LOYAL FELLOWS- DRAMATIC STARS × HUB」が1月21日（木）より開催決定。1月5日（火）12時より予約開始。",
+      "url": "https://idolmaster-official.jp/news/01_20679",
+      "addedAt": "2026-12-25",
+      "createdAt": 1798136681259,
       "source": "auto"
     }
   ]
