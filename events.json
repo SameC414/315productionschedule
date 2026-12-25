@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T18:24:13.103Z",
-  "lastCheckAt": "2026-12-24T18:24:13.103Z",
-  "lastAddedCount": 2,
+  "updatedAt": "2026-12-25T18:26:05.299Z",
+  "lastCheckAt": "2026-12-25T18:26:05.299Z",
+  "lastAddedCount": 1,
   "events": [
     {
       "id": "official_202611_1",
@@ -457,6 +457,18 @@
       "url": "https://idolmaster-official.jp/news/01_20679",
       "addedAt": "2026-12-25",
       "createdAt": 1798136681259,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261225_18cnv8y",
+      "title": "【チケット申込期限】SideM F＠NFES ～Wanna step in～ 幕張公演 配信チケット販売開始",
+      "category": "event",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "description": "F＠NFES ～Wanna step in～ 幕張公演の配信チケット販売が開始されました。",
+      "url": "https://idolmaster-official.jp/news/01_20713",
+      "addedAt": "2026-12-26",
+      "createdAt": 1798223186899,
       "source": "auto"
     }
   ]
