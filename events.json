@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T18:19:53.895Z",
-  "lastCheckAt": "2026-12-27T18:19:53.895Z",
+  "updatedAt": "2026-12-28T18:29:05.240Z",
+  "lastCheckAt": "2026-12-28T18:29:05.240Z",
   "lastAddedCount": 1,
   "events": [
     {
@@ -481,6 +481,18 @@
       "url": "https://idolmaster-official.jp/news/01_20707",
       "addedAt": "2026-12-28",
       "createdAt": 1798395612051,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261227_1wb15wg",
+      "title": "Blu-ray「315 Production presents F＠NTASTIC BATTLE FES ～Wanna step in～ LIVE Blu-ray」予約受付開始",
+      "category": "release",
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "description": "F＠NFES Wanna step in LIVE Blu-rayの予約受付が順次スタート",
+      "url": "https://idolmaster-official.jp/news/01_20707",
+      "addedAt": "2026-12-29",
+      "createdAt": 1798482565313,
       "source": "auto"
     }
   ]
