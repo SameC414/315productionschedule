@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T18:29:05.240Z",
-  "lastCheckAt": "2026-12-28T18:29:05.240Z",
+  "updatedAt": "2026-12-29T18:29:05.722Z",
+  "lastCheckAt": "2026-12-29T18:29:05.722Z",
   "lastAddedCount": 1,
   "events": [
     {
@@ -493,6 +493,18 @@
       "url": "https://idolmaster-official.jp/news/01_20707",
       "addedAt": "2026-12-29",
       "createdAt": 1798482565313,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20261228_195kz52",
+      "title": "【SideMF@NFES】Wanna step in 長野公演 視聴コメント付きアーカイブ公開",
+      "category": "media",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
+      "description": "Wanna step in 長野公演の視聴コメント付きアーカイブ公開および公演アンケートが実施中。",
+      "url": "https://idolmaster-official.jp/news/01_20722",
+      "addedAt": "2026-12-30",
+      "createdAt": 1798568980229,
       "source": "auto"
     }
   ]
