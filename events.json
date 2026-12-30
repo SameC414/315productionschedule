@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T18:29:05.722Z",
-  "lastCheckAt": "2026-12-29T18:29:05.722Z",
+  "updatedAt": "2026-12-30T18:26:34.462Z",
+  "lastCheckAt": "2026-12-30T18:26:34.462Z",
   "lastAddedCount": 1,
   "events": [
     {
@@ -505,6 +505,18 @@
       "url": "https://idolmaster-official.jp/news/01_20722",
       "addedAt": "2026-12-30",
       "createdAt": 1798568980229,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20270116_1cfyj0s",
+      "title": "静岡県袋井市「ふたマス!!!!!!グッズ」販売開始",
+      "category": "merch",
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "description": "静岡県袋井市「ふたマス!!!!!!グッズ」が1月16日14時より販売開始。",
+      "url": "https://idolmaster-official.jp/news/01_20704",
+      "addedAt": "2026-12-31",
+      "createdAt": 1798655212820,
       "source": "auto"
     }
   ]
