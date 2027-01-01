@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T18:26:34.462Z",
-  "lastCheckAt": "2026-12-31T18:27:44.644Z",
-  "lastAddedCount": 0,
+  "updatedAt": "2027-01-01T18:22:15.759Z",
+  "lastCheckAt": "2027-01-01T18:22:15.759Z",
+  "lastAddedCount": 1,
   "events": [
     {
       "id": "official_202611_1",
@@ -517,6 +517,18 @@
       "url": "https://idolmaster-official.jp/news/01_20704",
       "addedAt": "2026-12-31",
       "createdAt": 1798655212820,
+      "source": "auto"
+    },
+    {
+      "id": "auto_20270130_1ugh2kh",
+      "title": "PROJECT IM@S vα-liv 3rdLIVE & MEETING QONNECT AS ONE 名古屋公演",
+      "category": "event",
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-31",
+      "description": "愛知県芸術劇場 大ホールにて開催されるPROJECT IM@S vα-livの名古屋公演。",
+      "url": "https://idolmaster-official.jp/va-liv/event/3rd_live",
+      "addedAt": "2027-01-02",
+      "createdAt": 1798827762586,
       "source": "auto"
     }
   ]
